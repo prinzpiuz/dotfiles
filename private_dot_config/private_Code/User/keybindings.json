@@ -1,0 +1,257 @@
+// Reviewed 2026-11-28.
+// Removed: bindings for extensions that are not installed (Cody, Codeium,
+// Project Manager, Hugo), Copilot bindings (Copilot is now disabled),
+// invalid keys ("ctrl+shift", "shift+unknown"), a pair that cancelled itself
+// out (navigateForward), and duplicate "meta+right" definitions.
+[
+    // ---------- Navigation ----------
+    {
+        "key": "meta+right",
+        "command": "editor.action.revealDefinition",
+        "when": "editorHasDefinitionProvider && editorTextFocus"
+    },
+    {
+        "key": "f12",
+        "command": "-editor.action.revealDefinition",
+        "when": "editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor"
+    },
+    // Was bound to "ctrl+shift" (modifiers only), which never fires.
+    // Pick a real key here if you want "open definition to the side".
+    {
+        "key": "meta+shift+right",
+        "command": "editor.action.revealDefinitionAside",
+        "when": "editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor"
+    },
+    {
+        "key": "ctrl+k f12",
+        "command": "-editor.action.revealDefinitionAside",
+        "when": "editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor"
+    },
+    {
+        "key": "meta+.",
+        "command": "workbench.action.focusActiveEditorGroup"
+    },
+    // ---------- Terminal ----------
+    // Removed "shift+unknown" for scrollDownPage (that key never fires) and
+    // its unbind of Shift+PageDown, so Shift+PageDown works again by default.
+    {
+        "key": "shift+insert",
+        "command": "workbench.action.terminal.scrollToBottom",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "shift+end",
+        "command": "-workbench.action.terminal.scrollToBottom",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "ctrl+c",
+        "command": "workbench.action.terminal.copySelection",
+        "when": "terminalFocus && terminalTextSelected"
+    },
+    {
+        "key": "ctrl+shift+c",
+        "command": "-workbench.action.terminal.copySelection"
+    },
+    {
+        "key": "ctrl+v",
+        "command": "workbench.action.terminal.paste",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "ctrl+shift+v",
+        "command": "-workbench.action.terminal.paste"
+    },
+    // ---------- Views ----------
+    {
+        "key": "ctrl+meta+c",
+        "command": "workbench.files.action.collapseExplorerFolders"
+    },
+    {
+        "key": "meta+s q",
+        "command": "workbench.view.extension.sqltoolsActivityBarContainer"
+    },
+    {
+        "key": "meta+g i",
+        "command": "workbench.view.extension.github-actions"
+    },
+    // Was "workbench.view.extension.test" (old Test Explorer extension).
+    {
+        "key": "meta+t e",
+        "command": "workbench.view.testing"
+    },
+    {
+        "key": "meta+x",
+        "command": "workbench.view.extensions",
+        "when": "viewContainer.workbench.view.extensions.enabled"
+    },
+    {
+        "key": "ctrl+shift+x",
+        "command": "-workbench.view.extensions",
+        "when": "viewContainer.workbench.view.extensions.enabled"
+    },
+    {
+        "key": "meta+r e",
+        "command": "workbench.action.remote.showMenu"
+    },
+    {
+        "key": "ctrl+alt+o",
+        "command": "-workbench.action.remote.showMenu"
+    },
+    {
+        "key": "meta+s t",
+        "command": "workbench.action.toggleStatusbarVisibility"
+    },
+    {
+        "key": "meta+f i",
+        "command": "workbench.files.action.focusFilesExplorer"
+    },
+    {
+        "key": "meta+f o",
+        "command": "explorer.newFolder"
+    },
+    {
+        "key": "meta+b",
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "ctrl+b",
+        "command": "-workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "alt+meta+b",
+        "command": "workbench.action.toggleAuxiliaryBar"
+    },
+    {
+        "key": "ctrl+alt+b",
+        "command": "-workbench.action.toggleAuxiliaryBar"
+    },
+    {
+        "key": "meta+m",
+        "command": "workbench.action.toggleMenuBar"
+    },
+    {
+        "key": "alt+meta+c",
+        "command": "workbench.action.toggleCenteredLayout"
+    },
+    {
+        "key": "meta+z",
+        "command": "workbench.action.toggleZenMode",
+        "when": "!isAuxiliaryWindowFocusedContext"
+    },
+    {
+        "key": "ctrl+k z",
+        "command": "-workbench.action.toggleZenMode",
+        "when": "!isAuxiliaryWindowFocusedContext"
+    },
+    // ---------- Editing ----------
+    // NOTE: no "when" clause, so this also replaces Ctrl+J "toggle panel"
+    // everywhere. Add  "when": "editorTextFocus"  to keep Ctrl+J for the
+    // panel when the editor is not focused.
+    {
+        "key": "ctrl+j",
+        "command": "editor.action.joinLines",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "ctrl+j",
+        "command": "-workbench.action.togglePanel"
+    },
+    {
+        "key": "meta+a f",
+        "command": "editor.action.autoFix",
+        "when": "textInputFocus && !editorReadonly && supportedCodeAction =~ /(\\s|^)quickfix\\b/"
+    },
+    {
+        "key": "shift+alt+.",
+        "command": "-editor.action.autoFix",
+        "when": "textInputFocus && !editorReadonly && supportedCodeAction =~ /(\\s|^)quickfix\\b/"
+    },
+    {
+        "key": "meta+d f",
+        "command": "prettier.forceFormatDocument"
+    },
+    {
+        "key": "meta+r b",
+        "command": "workbench.debug.viewlet.action.removeAllBreakpoints"
+    },
+    {
+        "key": "shift+enter",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": {
+            "text": "\u001b\r"
+        },
+        "when": "terminalFocus"
+    },
+    // Terminal visibility and size
+    {
+        "key": "meta+j",
+        "command": "workbench.action.terminal.toggleTerminal"
+    },
+    {
+        "key": "meta+shift+j",
+        "command": "workbench.action.toggleMaximizedPanel"
+    },
+    // Jump between code and chat (meta+. already focuses the editor)
+    {
+        "key": "meta+,",
+        "command": "workbench.action.terminal.focus"
+    },
+    // Cycle terminal tabs, e.g. Claude <-> Codex <-> shell
+    {
+        "key": "meta+]",
+        "command": "workbench.action.terminal.focusNext",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "meta+[",
+        "command": "workbench.action.terminal.focusPrevious",
+        "when": "terminalFocus"
+    },
+    // Start an agent in its own named tab
+    {
+        "key": "meta+a c",
+        "command": "workbench.action.terminal.newWithProfile",
+        "args": {
+            "profileName": "Claude"
+        }
+    },
+    {
+        "key": "meta+a x",
+        "command": "workbench.action.terminal.newWithProfile",
+        "args": {
+            "profileName": "Codex"
+        }
+    },
+    // vim specific workflows
+    // meta+h / meta+l: move focus left or right between Explorer, code and chat
+    {
+        "key": "meta+h",
+        "command": "workbench.action.navigateLeft"
+    },
+    {
+        "key": "meta+l",
+        "command": "workbench.action.navigateRight"
+    },
+    // j / k to move in the Explorer and other lists, like Neo-tree
+    {
+        "key": "j",
+        "command": "list.focusDown",
+        "when": "listFocus && !inputFocus"
+    },
+    {
+        "key": "k",
+        "command": "list.focusUp",
+        "when": "listFocus && !inputFocus"
+    },
+    {
+        "key": "l",
+        "command": "list.select",
+        "when": "listFocus && !inputFocus"
+    },
+    {
+        "key": "h",
+        "command": "list.collapse",
+        "when": "listFocus && !inputFocus"
+    },
+]
