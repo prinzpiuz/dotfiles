@@ -1,0 +1,400 @@
+{
+    // ============================================================
+    // Reviewed 2026-11-28. Lines marked "CHANGED" or "NEW" differ
+    // from your original. Everything else is kept as you had it.
+    // ============================================================
+    // Editor
+    "editor.cursorStyle": "line",
+    "editor.cursorBlinking": "solid",
+    "editor.cursorWidth": 2,
+    "editor.fontFamily": "FiraCode Nerd Font",
+    "editor.fontSize": 13,
+    "editor.fontLigatures": false,
+    "editor.letterSpacing": 1.2,
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": false, // CHANGED: was true. Formatting every paste is slow on large pastes. JS keeps it below.
+    "editor.minimap.enabled": false,
+    "editor.renderWhitespace": "none",
+    "editor.suggestSelection": "first",
+    "editor.snippetSuggestions": "top",
+    "editor.detectIndentation": false,
+    "editor.copyWithSyntaxHighlighting": false,
+    "editor.emptySelectionClipboard": false,
+    "editor.multiCursorModifier": "ctrlCmd",
+    "editor.stickyScroll.enabled": false,
+    "editor.accessibilitySupport": "off",
+    "editor.inlineSuggest.suppressSuggestions": true,
+    "editor.renderControlCharacters": false,
+    "editor.linkedEditing": true, // NEW: built-in replacement for the Auto Rename Tag extension
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    // Files
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    // CHANGED: was "afterDelay". With afterDelay, VS Code does NOT run
+    // formatOnSave or codeActionsOnSave on auto-saves. onFocusChange keeps
+    // auto-save and lets the formatter run. Revert if you prefer afterDelay.
+    "files.autoSave": "onFocusChange",
+    "files.exclude": {
+        "**/__debug_bin": true,
+        "**/__pycache__": true,
+        "**/*.pyc": true
+    },
+    // NEW: stop the file watcher from tracking generated and dependency
+    // folders. This is the biggest CPU saver in Flutter and Python projects.
+    // Side effect: packages newly installed into .venv may need a window
+    // reload before Pylance sees them.
+    "files.watcherExclude": {
+        "**/.git/objects/**": true,
+        "**/.git/subtree-cache/**": true,
+        "**/node_modules/**": true,
+        "**/.dart_tool/**": true,
+        "**/build/**": true,
+        "**/.gradle/**": true,
+        "**/ios/Pods/**": true,
+        "**/.fvm/**": true,
+        "**/.venv/**": true,
+        "**/venv/**": true,
+        "**/__pycache__/**": true,
+        "**/.mypy_cache/**": true,
+        "**/.ruff_cache/**": true,
+        "**/.pytest_cache/**": true
+    },
+    // Search
+    "search.collapseResults": "auto",
+    // NEW: keep generated and dependency folders out of search results
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/.dart_tool": true,
+        "**/build": true,
+        "**/.gradle": true,
+        "**/ios/Pods": true,
+        "**/.venv": true,
+        "**/venv": true,
+        "**/.mypy_cache": true,
+        "**/.ruff_cache": true,
+        "**/*.g.dart": true,
+        "**/*.freezed.dart": true
+    },
+    "workbench.activityBar.location": "bottom",
+    "workbench.sideBar.location": "right",
+    "workbench.panel.defaultLocation": "right",
+    "workbench.startupEditor": "none",
+    "workbench.tips.enabled": false,
+    "workbench.editor.showTabs": "single",
+    "workbench.editor.enablePreview": false,
+    "workbench.editor.editorActionsLocation": "hidden",
+    "workbench.layoutControl.enabled": false,
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "workbench.enableExperiments": false, // NEW: stops the A/B experiment fetch at start-up
+    // Window
+    "window.commandCenter": false,
+    "window.titleSeparator": "-",
+    "window.titleBarStyle": "custom",
+    "window.newWindowDimensions": "inherit",
+    "window.menuBarVisibility": "compact",
+    // Zen mode
+    "zenMode.showTabs": "none",
+    // Terminal
+    "terminal.external.linuxExec": "kitty",
+    "terminal.integrated.letterSpacing": 1.2,
+    "terminal.integrated.allowChords": false,
+    "terminal.integrated.copyOnSelection": true,
+    // ---------- Agent launchers ----------
+    "terminal.integrated.defaultProfile.linux": "fish",
+    "terminal.integrated.profiles.linux": {
+        "Claude": {
+            "path": "claude",
+            "icon": "sparkle",
+            "overrideName": true
+        },
+        "Codex": {
+            "path": "codex",
+            "icon": "robot",
+            "overrideName": true
+        }
+    },
+    // ---------- Keep shortcuts working while the terminal has focus ----------
+    // Commands listed here go to VS Code instead of the program running in the terminal.
+    "terminal.integrated.commandsToSkipShell": [
+        "workbench.action.terminal.toggleTerminal",
+        "workbench.action.toggleMaximizedPanel",
+        "workbench.action.terminal.focusNext",
+        "workbench.action.terminal.focusPrevious",
+        "workbench.action.terminal.newWithProfile",
+        "workbench.action.focusActiveEditorGroup"
+    ],
+    // ---------- Less noise ----------
+    "terminal.integrated.shellIntegration.decorationsEnabled": "never", // no command circles in the gutter
+    "terminal.integrated.stickyScroll.enabled": false, // no pinned command line over agent output
+    "terminal.integrated.suggest.enabled": false, // no completion pop-up while typing prompts
+    "terminal.integrated.enableMultiLinePasteWarning": "never", // paste long prompts without a dialog
+    "terminal.integrated.tabs.hideCondition": "singleTerminal",
+    "terminal.integrated.cursorBlinking": false,
+    // ---------- Readability ----------
+    "terminal.integrated.minimumContrastRatio": 1, // show the agents' real colors
+    "terminal.integrated.lineHeight": 1.15,
+    "terminal.integrated.scrollback": 10000, // keep long conversations; the default is 1000
+    // Explorer
+    "explorer.confirmDelete": false,
+    "explorer.compactFolders": false,
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "pubspec.yaml": "pubspec.lock,pubspec_overrides.yaml,.packages,.flutter-plugins,.flutter-plugins-dependencies,.metadata",
+        "*.dart": "${capture}.g.dart, ${capture}.freezed.dart",
+        "*.ts": "${capture}.typegen.ts",
+        "*.tsx": "${capture}.typegen.ts"
+    },
+    // Git
+    "git.openRepositoryInParentFolders": "always",
+    "git.allowNoVerifyCommit": true,
+    // Diff editor
+    "diffEditor.renderSideBySide": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "diffEditor.codeLens": true,
+    // Security
+    "security.workspace.trust.untrustedFiles": "open",
+    // Telemetry
+    "telemetry.telemetryLevel": "off", // NEW: fewer background network calls
+    "redhat.telemetry.enabled": false,
+    // Python
+    "[python]": {
+        "editor.formatOnSave": true,
+        "editor.codeLens": false,
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        // CHANGED: removed "editor.formatOnType". Ruff formats on save, not on type.
+        "editor.codeActionsOnSave": {
+            "source.organizeImports.ruff": "explicit" // NEW: replaces the isort extension
+        },
+        "editor.wordBasedSuggestions": "off"
+    },
+    "python.languageServer": "None",
+    // Dart / Flutter
+    "[dart]": {
+        "editor.formatOnSave": true,
+        "editor.formatOnType": true,
+        "editor.rulers": [
+            80
+        ],
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        },
+        "editor.selectionHighlight": false,
+        "editor.suggest.snippetsPreventQuickSuggestions": false,
+        "editor.suggestSelection": "first",
+        "editor.tabCompletion": "onlySnippets",
+        "editor.wordBasedSuggestions": "off"
+    },
+    // CHANGED: both were true. True makes the debugger step into the SDK and
+    // every package, which slows debugging. Turn on only when you need it.
+    "dart.debugExternalPackageLibraries": false,
+    "dart.debugSdkLibraries": false,
+    "dart.flutterSdkPath": "/usr/lib/flutter",
+    "dart.openDevTools": "flutter",
+    // TypeScript / JavaScript
+    // NOTE: .ts uses the built-in formatter, but .tsx and .js use Prettier.
+    // If that is not on purpose, switch [typescript] to esbenp.prettier-vscode.
+    "[typescript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnPaste": true,
+        "editor.formatOnType": true
+    },
+    // REMOVED: "[TypeScript JSX]". It is not a valid language ID, so VS Code ignored it.
+    // Its settings were moved into [typescriptreact] above.
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnPaste": true,
+        "editor.formatOnSave": true,
+        "editor.formatOnType": true
+    },
+    "js/ts.updateImportsOnFileMove.enabled": "always",
+    // ESLint
+    "eslint.enable": true,
+    "eslint.run": "onType",
+    "eslint.codeAction.showDocumentation": {
+        "enable": true
+    },
+    // Prettier
+    "prettier.singleQuote": true,
+    "prettier.trailingComma": "all",
+    "prettier.endOfLine": "auto",
+    "prettier.singleAttributePerLine": true,
+    "prettier.tabWidth": 4,
+    // JSON
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    // YAML / Docker Compose
+    "[yaml]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "[dockercompose]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.autoIndent": "advanced",
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "[github-actions-workflow]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "yaml.disableSchemaDetection": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+    ],
+    "docker.extension.enableComposeLanguageServer": true,
+    // HTML / CSS
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[css]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    // Markdown
+    "[markdown]": {
+        "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+    },
+    // Emmet
+    "emmet.excludeLanguages": [
+        "markdown"
+    ],
+    "emmet.triggerExpansionOnTab": true,
+    // Go
+    "go.toolsManagement.autoUpdate": true,
+    // Misc
+    // REMOVED: "C_Cpp.updateChannel". The C/C++ extension is not installed.
+    // NOTE: a 20 s timeout means your fish login shell may start slowly.
+    // Test with:  time fish -l -i -c exit   (should be well under 1 s)
+    "application.shellEnvironmentResolutionTimeout": 20,
+    "notebook.stickyScroll.enabled": true,
+    "update.showReleaseNotes": false,
+    "workbench.iconTheme": "vscode-icons",
+    "workbench.colorTheme": "Lights Out",
+    "vsicons.dontShowNewVersionMessage": true,
+    "workbench.statusBar.visible": false,
+    "terminal.integrated.mouseWheelScrollSensitivity": 3,
+    "terminal.integrated.gpuAcceleration": "off",
+    // ---------- Startup and background work ----------
+    "window.restoreWindows": "one", // reopen only the last window, not all of them
+    "task.autoDetect": "off", // stop scanning projects for npm/Go/etc. tasks; tasks.json still works
+    "search.followSymlinks": false, // faster search; skips symlinked folders
+    "workbench.editor.limit.enabled": true, // you use a single tab, so hidden editors pile up
+    "workbench.editor.limit.value": 8, // close the oldest when more than 8 are open
+    "extensions.ignoreRecommendations": true, // no "recommended extension" pop-ups
+    "workbench.welcomePage.walkthroughs.openOnInstall": false,
+    // ---------- Editor: less visual noise ----------
+    "breadcrumbs.enabled": false, // no file path bar above the code
+    "editor.lightbulb.enabled": "off", // no lightbulb icon; use Ctrl+. for quick fixes
+    "editor.inlayHints.enabled": "offUnlessPressed", // type hints from ty and Dart only while you hold Ctrl+Alt
+    "editor.hover.delay": 600, // fewer accidental hover pop-ups
+    "editor.overviewRulerBorder": false,
+    "editor.hideCursorInOverviewRuler": true,
+    "editor.scrollbar.verticalScrollbarSize": 8,
+    "editor.guides.indentation": false, // (optional) no vertical indent lines
+    "editor.renderLineHighlight": "gutter", // highlight the line number only, not the whole line
+    "editor.codeLens": false, // (optional) see the note below
+    "workbench.editor.empty.hint": "hidden", // no hint text in an empty editor
+    // ---------- Workbench: less chrome ----------
+    "workbench.tree.renderIndentGuides": "none", // cleaner Explorer tree
+    "debug.showInStatusBar": "never",
+    // ---------- Vim ----------
+    "vim.useSystemClipboard": true, // yy / p use the normal clipboard
+    "vim.highlightedyank.enable": true, // flash yanked text, like your Neovim setup
+    "vim.hlsearch": true,
+    "vim.incsearch": true,
+    "vim.smartRelativeLine": true, // relative line numbers in normal mode
+    "vim.leader": "<space>",
+    // Leave these keys to VS Code instead of Vim
+    "vim.handleKeys": {
+        "<C-p>": false, // quick open
+        "<C-f>": false, // find
+        "<C-b>": false,
+        "<C-j>": false,
+        "<C-w>": false // close editor
+    },
+    // Run Vim in its own process, so a busy Pylance, ty or Dart server cannot slow your typing
+    "extensions.experimental.affinity": {
+        "vscodevim.vim": 1
+    },
+    // A few leader keys that match your Neovim habits
+    "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "<leader>",
+                "f"
+            ],
+            "commands": [
+                "workbench.action.quickOpen"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "e"
+            ],
+            "commands": [
+                "workbench.view.explorer"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "s",
+                "g"
+            ],
+            "commands": [
+                "workbench.action.findInFiles"
+            ]
+        },
+        {
+            "before": [
+                "<leader>",
+                "c",
+                "f"
+            ],
+            "commands": [
+                "editor.action.formatDocument"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "r",
+                "r"
+            ],
+            "commands": [
+                "editor.action.goToReferences"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "r",
+                "n"
+            ],
+            "commands": [
+                "editor.action.rename"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "r",
+                "a"
+            ],
+            "commands": [
+                "editor.action.quickFix"
+            ]
+        }
+    ]
+}
