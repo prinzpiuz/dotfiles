@@ -19,7 +19,8 @@ hm/
 │   └── languages.mk  # Language runtimes (python3, nodejs, gcc)
 └── desktop/
     ├── apps.mk       # Desktop apps (firefox, kdenlive, kdeconnect)
-    ├── wm.mk         # Window manager stack (i3, rofi, dunst, picom)
+    ├── wm.mk         # Window manager stack (sway, kanshi, fuzzel, dunst)
+    ├── audio.mk      # PipeWire audio stack
     └── fonts.mk      # Fonts (JetBrains Mono, FiraCode, Nerd Fonts)
 ```
 

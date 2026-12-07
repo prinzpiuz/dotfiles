@@ -12,7 +12,7 @@ All commands run from `~/hm` (or use `make -C ~/hm <target>` from anywhere).
 | `make <package>` | Install or upgrade one tool, e.g. `make ripgrep` |
 | `make <group>` | Install a group, e.g. `make cli` |
 | `make dev` | cli, python, node, go-tools, rust-tools, editors, shell |
-| `make desktop` | wm, desktop-apps, fonts, input-method, security |
+| `make desktop` | wm, audio, desktop-apps, fonts, input-method, security |
 | `make all` | dev, desktop, backup, finance, dotfiles |
 | `./hm.sh` | fzf picker over individual packages (Tab to multi-select, Enter to install, Esc to quit) |
 | `make update` | `sudo apt-get update` |
@@ -33,7 +33,8 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `shell` | fish oh-my-fish fisher fish-plugins |
 | `editors` | neovim |
 | `fonts` | nerd-fonts fonts-jetbrains-mono fonts-firacode fonts-font-awesome fonts-noto-color-emoji fonts-powerline |
-| `wm` | i3 i3status-rs rofi dunst autorandr arandr x11-xserver-utils feh picom xscreensaver gluqlo upower tlp greenclip betterlockscreen papirus-icon-theme arc-theme adw-gtk3 slick-greeter |
+| `wm` | sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland i3status-rs dunst upower tlp papirus-icon-theme arc-theme adw-gtk3 greetd-setup |
+| `audio` | pipewire-audio pulseaudio-utils pavucontrol (then prints `pactl info` server name) |
 | `desktop-apps` | kitty gogh firefox-esr obsidian kdenlive kdeconnect voikko-fi hspell fam qt5-qmltooling-plugins phonon4qt5-backend-gstreamer spotify noisetorch bluetooth-battery |
 | `security` | clamav mullvad tailscale bitwarden-cli |
 | `backup` | restic resticprofile |
@@ -41,7 +42,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `vpn` | mullvad tailscale |
 | `input-method` | ibus ibus-uniemoji python3-levenshtein varnam |
 
-`make dotfiles` installs chezmoi and runs `chezmoi init --apply prinzpiuz`.
+`make dotfiles` installs chezmoi and runs `chezmoi init --apply --ssh --branch linux/debian13 prinzpiuz`. `--ssh` clones over SSH, so chezmoi's auto-push works; your SSH key must be in place first.
 
 ## Layout
 
@@ -50,7 +51,7 @@ hm/
   makefile        generators, custom install targets, groups, help
   hm.sh           fzf picker
   dev/            cli.mk python.mk node.mk go.mk rust.mk languages.mk
-  desktop/        apps.mk wm.mk fonts.mk
+  desktop/        apps.mk wm.mk audio.mk fonts.mk
 ```
 
 ## Adding a package
@@ -111,6 +112,6 @@ hm/
 
 ## Other notes
 
-- Manual targets only print where to get the tool; nothing is installed: mullvad, obsidian, spotify, adw-gtk3, greenclip, gluqlo, betterlockscreen, ibus-uniemoji, varnam, gogh, paisa, noisetorch, bluetooth-battery.
+- Manual targets only print where to get the tool; nothing is installed: mullvad, obsidian, spotify, adw-gtk3, ibus-uniemoji, varnam, gogh, paisa, noisetorch, bluetooth-battery.
 - `make neovim` replaces `/opt/nvim-linux-x86_64` and symlinks `/usr/local/bin/nvim`.
 - The whole `~/hm` directory is managed by chezmoi. Edit files through `chezmoi edit`, or run `chezmoi re-add` after editing in place; that commits and pushes to GitHub.

@@ -1,0 +1,17 @@
+# kanshi picks the first profile whose outputs exactly match what is connected.
+# Replaces display.sh / laptop.sh / redetect.sh and Xft.dpi from the i3 setup.
+#
+# TODO: on the new machine, run `swaymsg -t get_outputs` and replace "*" below
+# with each monitor's description (make model serial, in quotes) so the 4K
+# monitor gets scale 1.5 (old Xft.dpi 144) and a 1080p one gets scale 1 (96).
+# Internal panel name is assumed to be eDP-1; confirm it in the same output.
+
+profile laptop {
+	output eDP-1 enable scale 1
+}
+
+# Old "External" mode: laptop panel off, external only.
+profile docked {
+	output eDP-1 disable
+	output "*" enable scale 1.5
+}
