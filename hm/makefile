@@ -100,10 +100,14 @@ $(foreach p,$(PIP),$(eval $(call gen-pip,$(p))))
 # =============================================================================
 # Custom installs — tools not in any package manager
 # =============================================================================
+# The installer defaults to ./bin (relative to the current dir), so pin it to
+# ~/.local/bin and call it by full path: that dir may not be on PATH yet.
+CHEZMOI := $(HOME)/.local/bin/chezmoi
+
 .PHONY: chezmoi
 chezmoi:
 	@echo "installing/upgrading $@..."
-	@sh -c "$$(curl -fsLS get.chezmoi.io)"
+	@sh -c "$$(curl -fsLS get.chezmoi.io)" -- -b "$(dir $(CHEZMOI))"
 
 .PHONY: neovim
 neovim:
@@ -258,7 +262,7 @@ greetd-setup: greetd tuigreet
 .PHONY: dotfiles
 dotfiles: chezmoi
 	@echo "initializing dotfiles..."
-	@chezmoi init --apply --ssh --branch linux/debian13 prinzpiuz
+	@$(CHEZMOI) init --apply --ssh --branch linux/debian13 prinzpiuz
 
 # =============================================================================
 # Group targets
