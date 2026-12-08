@@ -78,7 +78,7 @@ command = ''' /home/prinzpiuz/.local/bin/bluetooth_battery 80:C3:BA:4F:A9:94 | a
 format = " \uf5df $text.pango-str() "
 
 # TODO(new machine): sink names below are from the old hardware. List the new
-# ones with `pactl list short sinks`. PipeWire names Bluetooth sinks
+# ones with `wpctl status` (names via `wpctl inspect <id>`, node.name). PipeWire names Bluetooth sinks
 # bluez_output.<MAC>.<n>, not bluez_sink.<MAC>.a2dp_sink.
 [[block]]
 block = "sound"
