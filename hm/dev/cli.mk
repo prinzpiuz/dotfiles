@@ -1,7 +1,7 @@
 # dev/cli.mk — CLI tools and utilities
 
 # APT packages
-APT += ripgrep jq bat fzf htop maim fish copyq inotify-tools tldr
+APT += ripgrep jq bat fzf htop fish copyq inotify-tools tldr
 APT += git git-extras
 APT += restic ledger hledger
 APT += sshfs

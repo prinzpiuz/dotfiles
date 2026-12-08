@@ -122,6 +122,7 @@ neovim:
 kitty:
 	@echo "installing/upgrading $@..."
 	@curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
+	@sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator $(HOME)/.local/kitty.app/bin/kitty 100
 
 .PHONY: uv
 uv:
@@ -235,6 +236,20 @@ nerd-fonts:
 		rm FiraCode.zip
 	@fc-cache -fv
 
+# Debian's fonts-font-awesome is really Font Awesome 4.7; the sway bar and
+# i3status-rust (icons = "awesome6") need version 6. Pinned to the last 6.x.
+# The zip is streamed into Python so no temp file is left behind.
+FA6_VERSION := 6.7.2
+
+.PHONY: font-awesome-6
+font-awesome-6:
+	@echo "installing Font Awesome $(FA6_VERSION)..."
+	@mkdir -p ~/.local/share/fonts
+	@curl -fsSL https://github.com/FortAwesome/Font-Awesome/releases/download/$(FA6_VERSION)/fontawesome-free-$(FA6_VERSION)-desktop.zip \
+		| python3 -c 'import io, pathlib, sys, zipfile; z = zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())); fs = [n for n in z.namelist() if "/otfs/" in n and n.endswith(".otf")]; fs or sys.exit("no .otf files in Font Awesome zip"); [pathlib.Path(sys.argv[1], pathlib.PurePath(n).name).write_bytes(z.read(n)) for n in fs]' ~/.local/share/fonts
+	@fc-cache -f
+	@fc-list | grep 'Font Awesome 6'
+
 .PHONY: bitwarden-cli
 bitwarden-cli:
 	@echo "installing/upgrading $@..."
@@ -268,7 +283,7 @@ dotfiles: chezmoi
 # Group targets
 # =============================================================================
 .PHONY: cli
-cli: ripgrep jq bat fzf htop fd maim fish tree-sitter-cli copyq tldr git git-extras inotify-tools smartmontools gh
+cli: ripgrep jq bat fzf htop fd fish tree-sitter-cli copyq tldr git git-extras inotify-tools smartmontools gh
 
 .PHONY: python
 python: uv ruff
@@ -286,7 +301,7 @@ rust-tools: stylua eza zoxide
 shell: fish oh-my-fish fisher fish-plugins
 
 .PHONY: fonts
-fonts: nerd-fonts fonts-jetbrains-mono fonts-firacode fonts-font-awesome fonts-noto-color-emoji fonts-powerline
+fonts: nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-font-awesome fonts-noto-color-emoji fonts-powerline
 
 .PHONY: wm
 wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp papirus-icon-theme arc-theme adw-gtk3 greetd-setup
