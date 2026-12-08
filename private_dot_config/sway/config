@@ -248,6 +248,9 @@ mode "move" {
 # clipboard monitoring); running it through XWayland is the usual workaround.
 exec env QT_QPA_PLATFORM=xcb copyq
 
+# polkit agent: shows the password prompt when an app asks for root (e.g. gparted)
+exec lxpolkit
+
 #audio output selector
 bindsym $mod+a exec /home/prinzpiuz/bin/audio-output-menu.sh
 

@@ -2,6 +2,8 @@
 
 # APT packages
 APT += ripgrep jq bat fzf htop fish copyq inotify-tools
+# fish's conf.d/env.fish runs `vivid generate` for LS_COLORS
+APT += vivid
 APT += git git-extras
 APT += restic ledger hledger
 APT += sshfs

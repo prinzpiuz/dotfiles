@@ -1,9 +1,10 @@
 
 # These are custom installs handled in the Makefile directly
-# - Go: download from golang.org
-# - Rust: via rustup
+# - Go: golang-go from apt
+# - Rust: rustup from apt (custom target in the Makefile sets the stable toolchain)
 # - Node: via nvm or apt
 # - Python: via apt + uv
 # - Flutter/Dart: via flutter SDK
 
-APT += python3 python3-pip nodejs npm gcc make
+APT += python3 nodejs npm gcc make
+APT += golang-go

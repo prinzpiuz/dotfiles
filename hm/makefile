@@ -172,6 +172,22 @@ gh:
 
 # Debian 13 ships the tldr client as tealdeer; it starts with an empty page
 # cache, so download the pages right after installing.
+# Debian's rustup provides /usr/bin/cargo and rustc as rustup proxies, but
+# installs no toolchain; cargo targets fail until a default is set.
+.PHONY: rustup
+rustup:
+	@echo "installing/upgrading $@..."
+	@$(APT_INSTALL) rustup
+	@rustup default stable
+	@rustup update stable
+
+# Yazi's docs say it must be installed through yazi-build (which installs
+# yazi-fm and yazi-cli); plain `cargo install yazi-fm` is not supported.
+.PHONY: yazi
+yazi:
+	@echo "installing/upgrading $@..."
+	@$(CARGO_INSTALL) --force yazi-build
+
 .PHONY: tldr
 tldr:
 	@echo "installing/upgrading $@..."
@@ -300,19 +316,19 @@ python: uv ruff
 node: prettier typescript bitwarden-cli
 
 .PHONY: go-tools
-go-tools: goimports librespeed ssh-manager
+go-tools: golang-go goimports librespeed ssh-manager
 
 .PHONY: rust-tools
-rust-tools: stylua eza zoxide
+rust-tools: rustup stylua eza zoxide yazi
 
 .PHONY: shell
-shell: fish oh-my-fish fisher fish-plugins
+shell: fish vivid homebrew oh-my-fish fisher fish-plugins
 
 .PHONY: fonts
-fonts: nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-font-awesome fonts-noto-color-emoji fonts-powerline
+fonts: nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline
 
 .PHONY: wm
-wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp papirus-icon-theme arc-theme adw-gtk3 greetd-setup
+wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp network-manager brightnessctl lxpolkit gnome-keyring xdg-desktop-portal-gtk dconf-cli papirus-icon-theme arc-theme adw-gtk3 greetd-setup
 
 .PHONY: audio
 audio: pipewire-audio wireplumber pipewire-bin
@@ -323,7 +339,7 @@ audio: pipewire-audio wireplumber pipewire-bin
 		exit 1; }
 
 .PHONY: desktop-apps
-desktop-apps: kitty gogh firefox-esr obsidian kdenlive kdeconnect voikko-fi hspell fam qt5-qmltooling-plugins phonon4qt5-backend-gstreamer spotify noisetorch bluetooth-battery
+desktop-apps: kitty gogh firefox-esr obsidian kdenlive eog vlc spotify noisetorch bluetooth-battery
 
 .PHONY: security
 security: clamav mullvad tailscale bitwarden-cli

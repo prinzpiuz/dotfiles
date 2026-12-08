@@ -4,6 +4,10 @@ APT += sway swaybg swayidle swaylock xwayland kanshi wdisplays
 APT += fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr
 APT += qtwayland5 qt6-wayland
 APT += dunst upower tlp
+# Networking through nmcli/nmtui (no tray applet), brightness keys, the polkit
+# password prompt (started from the sway config), secret storage, GTK file
+# dialogs and GTK settings under sway.
+APT += network-manager brightnessctl lxpolkit gnome-keyring xdg-desktop-portal-gtk dconf-cli
 APT += greetd tuigreet
 APT += papirus-icon-theme arc-theme
 
