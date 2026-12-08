@@ -257,6 +257,10 @@ bindsym $mod+a exec /home/prinzpiuz/bin/audio-output-menu.sh
 #audio input selector
 bindsym $mod+z exec /home/prinzpiuz/bin/audio-input-menu.sh
 
+# Laptop brightness keys
+bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
 # Arrange displays by hand (GUI); kanshi handles known setups automatically
 bindsym $mod+o exec wdisplays
 

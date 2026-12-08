@@ -36,10 +36,6 @@ set --universal --export GLFW_IM_MODULE "ibus"
 set --universal --export VOLTA_HOME "$HOME/.volta"
 fish_add_path $VOLTA_HOME/bin
 
-#python
-set --universal --export PYENV_ROOT "$HOME/.pyenv"
-set --universal --export PYENV_ROOT "$HOME/.pyenv"
-
 #code
 set --universal --export EDITOR "code --wait"
 

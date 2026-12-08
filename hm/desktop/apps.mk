@@ -1,5 +1,5 @@
 
-APT += firefox-esr kdenlive eog vlc
+APT += firefox-esr kdenlive swayimg vlc
 APT += ibus python3-levenshtein
 APT += bluez
 APT += clamav
