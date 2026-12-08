@@ -129,10 +129,20 @@ uv:
 	@echo "installing/upgrading $@..."
 	@curl -LsSf https://astral.sh/uv/install.sh | sh
 
+# The installer offers to delete an existing install and reads the answer
+# from the tty, so a re-run aborts; upgrade with `omf update` instead.
+# Running it as /dev/stdin gives it a script path (its `status -f` calls
+# otherwise fail with readlink/dirname errors).
+OMF_PATH := $(HOME)/.local/share/omf
+
 .PHONY: oh-my-fish
 oh-my-fish:
 	@echo "installing/upgrading $@..."
-	@curl https://raw.githubusercontent.com/oh-my-fish/oh-my-fish/master/bin/install | fish
+	@if test -d "$(OMF_PATH)"; then \
+		fish -c 'omf update'; \
+	else \
+		curl -fsSL https://raw.githubusercontent.com/oh-my-fish/oh-my-fish/master/bin/install | fish /dev/stdin --noninteractive; \
+	fi
 
 .PHONY: fisher
 fisher:
@@ -147,8 +157,11 @@ fish-plugins: fisher
 	@fish -c "fisher install franciscolourenco/done"
 	@fish -c "fisher install ilancosman/tide@v6"
 
+# Homebrew's installer asks for build-essential (compilers for bottles built
+# from source). PATH is set by ~/.config/fish/conf.d/brew.fish, so the
+# installer's ~/.bashrc instructions are not needed for fish.
 .PHONY: homebrew
-homebrew:
+homebrew: build-essential
 	@echo "installing/upgrading $@..."
 	@/bin/bash -c "$$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 

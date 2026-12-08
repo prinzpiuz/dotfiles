@@ -6,5 +6,5 @@
 # - Python: via apt + uv
 # - Flutter/Dart: via flutter SDK
 
-APT += python3 nodejs npm gcc make
+APT += python3 nodejs npm gcc make build-essential
 APT += golang-go
