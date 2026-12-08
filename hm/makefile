@@ -273,7 +273,7 @@ librespeed:
 	@$(GO_INSTALL) github.com/librespeed/speedtest-cli/cmd/librespeed-cli@latest
 
 .PHONY: nerd-fonts
-nerd-fonts:
+nerd-fonts: wget unzip
 	@echo "installing FiraCode Nerd Font..."
 	@mkdir -p ~/.local/share/fonts
 	@cd ~/.local/share/fonts && \
