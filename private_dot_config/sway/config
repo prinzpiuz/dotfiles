@@ -266,6 +266,15 @@ bindsym $mod+a exec /home/prinzpiuz/bin/audio-output-menu.sh
 #audio input selector
 bindsym $mod+z exec /home/prinzpiuz/bin/audio-input-menu.sh
 
+# Built-in keyboard off while the lid is closed (the lid can press keys), back
+# on when it opens. --reload applies the current lid state on start/reload;
+# --locked keeps it working under swaylock.
+# TODO: confirm the identifier on the new machine with
+#   swaymsg -t get_inputs   (the built-in one is usually "AT Translated Set 2 keyboard")
+set $laptop_kbd "1:1:AT_Translated_Set_2_keyboard"
+bindswitch --reload --locked lid:on input $laptop_kbd events disabled
+bindswitch --reload --locked lid:off input $laptop_kbd events enabled
+
 # Laptop brightness keys
 bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
