@@ -292,8 +292,12 @@ fonts: nerd-fonts fonts-jetbrains-mono fonts-firacode fonts-font-awesome fonts-n
 wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland i3status-rs dunst upower tlp papirus-icon-theme arc-theme adw-gtk3 greetd-setup
 
 .PHONY: audio
-audio: pipewire-audio pulseaudio-utils pavucontrol
-	@pactl info | grep 'Server Name'
+audio: pipewire-audio pulseaudio-utils
+	@pactl info | grep 'Server Name' || { \
+		echo "PipeWire is not running in this login session. Run:"; \
+		echo "  systemctl --user enable --now pipewire.socket pipewire-pulse.socket wireplumber.service"; \
+		echo "then 'make audio' again (or log out and back in)."; \
+		exit 1; }
 
 .PHONY: desktop-apps
 desktop-apps: kitty gogh firefox-esr obsidian kdenlive kdeconnect voikko-fi hspell fam qt5-qmltooling-plugins phonon4qt5-backend-gstreamer spotify noisetorch bluetooth-battery
