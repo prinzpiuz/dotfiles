@@ -170,6 +170,14 @@ gh:
 	@sudo apt update
 	@sudo apt install -y gh
 
+# Debian 13 ships the tldr client as tealdeer; it starts with an empty page
+# cache, so download the pages right after installing.
+.PHONY: tldr
+tldr:
+	@echo "installing/upgrading $@..."
+	@$(APT_INSTALL) tealdeer
+	@tldr --update
+
 .PHONY: mullvad
 mullvad:
 	@echo "installing/upgrading $@..."
