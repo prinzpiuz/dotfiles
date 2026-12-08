@@ -1,0 +1,3 @@
+# Soteria's default helper path (/usr/lib/polkit/...) does not exist on Debian;
+# Debian's polkitd installs the setuid helper here.
+helper_path = "/usr/lib/polkit-1/polkit-agent-helper-1"

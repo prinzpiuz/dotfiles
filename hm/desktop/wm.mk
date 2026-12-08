@@ -7,7 +7,12 @@ APT += dunst upower tlp
 # Networking through nmcli/nmtui (no tray applet), brightness keys, the polkit
 # password prompt (started from the sway config), secret storage and GTK file
 # dialogs.
-APT += network-manager brightnessctl lxpolkit gnome-keyring xdg-desktop-portal-gtk
+APT += network-manager brightnessctl gnome-keyring xdg-desktop-portal-gtk
+# Unlocks the login keyring with the login password; Debian's /etc/pam.d/greetd
+# already calls pam_gnome_keyring.so, which this package provides.
+APT += libpam-gnome-keyring
+# Build dependencies of the soteria polkit agent (custom target in the Makefile)
+APT += libgtk-4-dev libpolkit-agent-1-dev
 APT += greetd tuigreet
 APT += papirus-icon-theme arc-theme
 

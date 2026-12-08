@@ -33,7 +33,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `shell` | fish vivid homebrew oh-my-fish fisher fish-plugins |
 | `editors` | neovim |
 | `fonts` | nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline |
-| `wm` | sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp network-manager brightnessctl lxpolkit gnome-keyring xdg-desktop-portal-gtk papirus-icon-theme arc-theme adw-gtk3 greetd-setup |
+| `wm` | sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme arc-theme adw-gtk3 greetd-setup |
 | `audio` | pipewire-audio wireplumber pipewire-bin (then checks the PipeWire user services are active) |
 | `desktop-apps` | kitty gogh firefox-esr obsidian kdenlive swayimg vlc spotify noisetorch bluetooth-battery |
 | `security` | clamav mullvad tailscale bitwarden-cli |

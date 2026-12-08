@@ -188,6 +188,15 @@ yazi:
 	@echo "installing/upgrading $@..."
 	@$(CARGO_INSTALL) --force yazi-build
 
+# Polkit agent (GTK4). Not in Debian, and the crates.io crate named soteria is
+# an unrelated project, so build from the upstream repo at a pinned tag.
+SOTERIA_VERSION := v0.3.2
+
+.PHONY: soteria
+soteria: libgtk-4-dev libpolkit-agent-1-dev
+	@echo "installing/upgrading $@..."
+	@$(CARGO_INSTALL) --locked --git https://github.com/imvaskel/soteria --tag $(SOTERIA_VERSION) soteria
+
 .PHONY: tldr
 tldr:
 	@echo "installing/upgrading $@..."
@@ -328,7 +337,7 @@ shell: fish vivid homebrew oh-my-fish fisher fish-plugins
 fonts: nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline
 
 .PHONY: wm
-wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp network-manager brightnessctl lxpolkit gnome-keyring xdg-desktop-portal-gtk papirus-icon-theme arc-theme adw-gtk3 greetd-setup
+wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme arc-theme adw-gtk3 greetd-setup
 
 .PHONY: audio
 audio: pipewire-audio wireplumber pipewire-bin

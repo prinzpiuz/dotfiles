@@ -249,7 +249,9 @@ mode "move" {
 exec env QT_QPA_PLATFORM=xcb copyq
 
 # polkit agent: shows the password prompt when an app asks for root (e.g. gparted)
-exec lxpolkit
+# soteria needs WAYLAND_DISPLAY etc. in the D-Bus activation environment;
+# /etc/sway/config.d/50-systemd-user.conf (included above) exports them.
+exec /home/prinzpiuz/.cargo/bin/soteria
 
 #audio output selector
 bindsym $mod+a exec /home/prinzpiuz/bin/audio-output-menu.sh
