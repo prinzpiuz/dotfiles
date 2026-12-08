@@ -248,6 +248,13 @@ mode "move" {
 # clipboard monitoring); running it through XWayland is the usual workaround.
 exec env QT_QPA_PLATFORM=xcb copyq
 
+# Native Wayland GTK apps take theme settings from GSettings, not from
+# ~/.config/gtk-3.0/settings.ini (XWayland apps still read that file).
+# color-scheme makes GTK4/libadwaita apps (e.g. soteria) dark as well.
+exec_always gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+exec_always gsettings set org.gnome.desktop.interface icon-theme 'Papirus'
+exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+
 # polkit agent: shows the password prompt when an app asks for root (e.g. gparted)
 # soteria needs WAYLAND_DISPLAY etc. in the D-Bus activation environment;
 # /etc/sway/config.d/50-systemd-user.conf (included above) exports them.

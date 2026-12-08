@@ -14,7 +14,10 @@ APT += libpam-gnome-keyring
 # Build dependencies of the soteria polkit agent (custom target in the Makefile)
 APT += libgtk-4-dev libpolkit-agent-1-dev
 APT += greetd tuigreet
-APT += papirus-icon-theme arc-theme
+APT += papirus-icon-theme
+# gsettings: the sway config sets the GTK theme with it (native Wayland GTK
+# apps read GSettings, not settings.ini)
+APT += libglib2.0-bin
 
 # i3status-rust works with swaybar unchanged; it is a cargo package (not in
 # Debian 13). Its boring-sys dependency runs bindgen, which needs libclang.
