@@ -289,7 +289,7 @@ shell: fish oh-my-fish fisher fish-plugins
 fonts: nerd-fonts fonts-jetbrains-mono fonts-firacode fonts-font-awesome fonts-noto-color-emoji fonts-powerline
 
 .PHONY: wm
-wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland i3status-rs dunst upower tlp papirus-icon-theme arc-theme adw-gtk3 greetd-setup
+wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp papirus-icon-theme arc-theme adw-gtk3 greetd-setup
 
 .PHONY: audio
 audio: pipewire-audio wireplumber pipewire-bin

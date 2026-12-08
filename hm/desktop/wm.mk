@@ -7,5 +7,8 @@ APT += dunst upower tlp
 APT += greetd tuigreet
 APT += papirus-icon-theme arc-theme
 
-# i3status-rust works with swaybar unchanged; it is a cargo package
+# i3status-rust works with swaybar unchanged; it is a cargo package (not in
+# Debian 13). Its boring-sys dependency runs bindgen, which needs libclang.
 CARGO += i3status-rs
+APT += libclang-dev
+i3status-rs: libclang-dev
