@@ -10,7 +10,11 @@ set --universal --export ANDROID_SDK_ROOT /usr/lib/Android
 set --universal --export FLUTTER_HOME /usr/local/bin/flutter
 set --universal --export CHROME_EXECUTABLE /usr/bin/google-chrome-stable
 set --universal --export GRADLE_HOME /opt/gradle/gradle-7.5.1
-set --universal --export JAVA_HOME (dirname (dirname (readlink -f (which java))))    
+# Only when a JDK is installed; otherwise readlink/dirname get no argument and
+# print errors in every new shell.
+if command -q java
+    set --universal --export JAVA_HOME (dirname (dirname (readlink -f (command -s java))))
+end
 fish_add_path $ANDROID_HOME/platform-tools
 fish_add_path $ANDROID_SDK_ROOT
 fish_add_path $FLUTTER_HOME/bin
