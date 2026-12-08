@@ -20,6 +20,7 @@ include dev/rust.mk
 include dev/languages.mk
 include desktop/apps.mk
 include desktop/wm.mk
+include desktop/audio.mk
 include desktop/fonts.mk
 
 # =============================================================================
@@ -99,10 +100,14 @@ $(foreach p,$(PIP),$(eval $(call gen-pip,$(p))))
 # =============================================================================
 # Custom installs — tools not in any package manager
 # =============================================================================
+# The installer defaults to ./bin (relative to the current dir), so pin it to
+# ~/.local/bin and call it by full path: that dir may not be on PATH yet.
+CHEZMOI := $(HOME)/.local/bin/chezmoi
+
 .PHONY: chezmoi
 chezmoi:
 	@echo "installing/upgrading $@..."
-	@sh -c "$$(curl -fsLS get.chezmoi.io)"
+	@sh -c "$$(curl -fsLS get.chezmoi.io)" -- -b "$(dir $(CHEZMOI))"
 
 .PHONY: neovim
 neovim:
@@ -185,21 +190,6 @@ adw-gtk3:
 	@echo "installing/upgrading $@..."
 	@echo "Download a release from https://github.com/lassekongo83/adw-gtk3 and extract to ~/.themes"
 
-.PHONY: greenclip
-greenclip:
-	@echo "installing/upgrading $@..."
-	@echo "Download the binary from https://github.com/erebe/greenclip and save it in /usr/bin"
-
-.PHONY: gluqlo
-gluqlo:
-	@echo "installing/upgrading $@..."
-	@echo "Build from https://github.com/alexanderk23/gluqlo"
-
-.PHONY: betterlockscreen
-betterlockscreen:
-	@echo "installing/upgrading $@..."
-	@echo "Install from https://github.com/betterlockscreen/betterlockscreen"
-
 .PHONY: ibus-uniemoji
 ibus-uniemoji:
 	@echo "installing/upgrading $@..."
@@ -260,15 +250,19 @@ resticprofile:
 	@echo "installing/upgrading $@..."
 	@curl -sfL https://raw.githubusercontent.com/creativeprojects/resticprofile/master/install.sh | sh
 
-.PHONY: slick-greeter
-slick-greeter:
-	@echo "installing/upgrading $@..."
-	@$(APT_INSTALL) slick-greeter lightdm
+# Edits only the command line of Debian's packaged config, keeping its vt and
+# greeter user as shipped.
+.PHONY: greetd-setup
+greetd-setup: greetd tuigreet
+	@echo "configuring greetd to start sway via tuigreet..."
+	@sudo sed -i 's|^command = .*|command = "tuigreet --time --remember --cmd sway"|' /etc/greetd/config.toml
+	@grep -n '^command' /etc/greetd/config.toml
+	@sudo systemctl enable greetd
 
 .PHONY: dotfiles
 dotfiles: chezmoi
 	@echo "initializing dotfiles..."
-	@chezmoi init --apply prinzpiuz
+	@$(CHEZMOI) init --apply --ssh --branch linux/debian13 prinzpiuz
 
 # =============================================================================
 # Group targets
@@ -295,7 +289,15 @@ shell: fish oh-my-fish fisher fish-plugins
 fonts: nerd-fonts fonts-jetbrains-mono fonts-firacode fonts-font-awesome fonts-noto-color-emoji fonts-powerline
 
 .PHONY: wm
-wm: i3 i3status-rs rofi dunst autorandr arandr x11-xserver-utils feh picom xscreensaver gluqlo upower tlp greenclip betterlockscreen papirus-icon-theme arc-theme adw-gtk3 slick-greeter
+wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp papirus-icon-theme arc-theme adw-gtk3 greetd-setup
+
+.PHONY: audio
+audio: pipewire-audio wireplumber pipewire-bin
+	@systemctl --user is-active pipewire.service pipewire-pulse.service wireplumber.service || { \
+		echo "PipeWire is not running in this login session. Run:"; \
+		echo "  systemctl --user enable --now pipewire.socket pipewire-pulse.socket wireplumber.service"; \
+		echo "then 'make audio' again (or log out and back in)."; \
+		exit 1; }
 
 .PHONY: desktop-apps
 desktop-apps: kitty gogh firefox-esr obsidian kdenlive kdeconnect voikko-fi hspell fam qt5-qmltooling-plugins phonon4qt5-backend-gstreamer spotify noisetorch bluetooth-battery
@@ -325,7 +327,7 @@ input-method: ibus ibus-uniemoji python3-levenshtein varnam
 dev: cli python node go-tools rust-tools editors shell
 
 .PHONY: desktop
-desktop: wm desktop-apps fonts input-method security
+desktop: wm audio desktop-apps fonts input-method security
 
 .PHONY: all
 all: dev desktop backup finance dotfiles
@@ -359,6 +361,7 @@ help:
 	@echo "  make shell         Install fish + plugins"
 	@echo "  make fonts         Install fonts"
 	@echo "  make wm            Install window manager stack"
+	@echo "  make audio         Install PipeWire audio stack"
 	@echo "  make editors       Install Neovim"
 	@echo "  make backup        Install backup tools"
 	@echo "  make security      Install security tools"

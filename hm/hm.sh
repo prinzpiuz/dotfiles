@@ -17,6 +17,7 @@ rust-tools
 shell
 fonts
 wm
+audio
 desktop-apps
 security
 backup
