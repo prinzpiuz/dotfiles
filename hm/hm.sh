@@ -9,6 +9,7 @@ exclude_patterns() {
 all
 dev
 desktop
+languages
 cli
 python
 node

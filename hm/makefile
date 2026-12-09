@@ -358,6 +358,19 @@ resticprofile:
 
 # Edits only the command line of Debian's packaged config, keeping its vt and
 # greeter user as shipped.
+# Battery care for the ThinkPad: stop charging at 80% and resume below 75%,
+# which suits a laptop that mostly runs on AC with the lid closed. TLP's
+# other defaults (CPU, PCIe, USB power saving) stay as shipped.
+# `tlp fullcharge` charges to 100% once, e.g. before travelling.
+.PHONY: tlp-setup
+tlp-setup: tlp
+	@echo "configuring TLP charge thresholds..."
+	@printf '# Written by hm (make tlp-setup)\nSTART_CHARGE_THRESH_BAT0=75\nSTOP_CHARGE_THRESH_BAT0=80\n' \
+		| sudo tee /etc/tlp.d/01-battery-care.conf > /dev/null
+	@sudo systemctl enable --now tlp.service
+	@sudo tlp start
+	@sudo tlp-stat -b | grep -E 'Plugin|Supported features|charge_control_(start|end)_threshold'
+
 .PHONY: greetd-setup
 greetd-setup: greetd tuigreet
 	@echo "configuring greetd to start sway via tuigreet..."
@@ -373,6 +386,11 @@ dotfiles: chezmoi
 # =============================================================================
 # Group targets
 # =============================================================================
+# Compilers and runtimes other groups build with: cargo needs a C toolchain,
+# the node group needs npm.
+.PHONY: languages
+languages: build-essential gcc make python3 nodejs npm
+
 .PHONY: cli
 cli: ripgrep jq bat fzf htop fd fish tree-sitter-cli copyq tldr git git-extras inotify-tools smartmontools gh
 
@@ -395,7 +413,7 @@ shell: fish vivid homebrew oh-my-fish fisher fish-plugins
 fonts: nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline
 
 .PHONY: wm
-wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup
+wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp-setup network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup
 
 .PHONY: audio
 audio: pipewire-audio wireplumber pipewire-bin
@@ -430,7 +448,7 @@ input-method: ibus ibus-uniemoji python3-levenshtein varnam
 # Meta targets
 # =============================================================================
 .PHONY: dev
-dev: cli python node go-tools rust-tools editors shell
+dev: languages rust-tools cli python node go-tools editors shell
 
 .PHONY: desktop
 desktop: wm audio desktop-apps fonts input-method security
@@ -462,6 +480,7 @@ help:
 	@echo "  make all           Install everything"
 	@echo "  make dev           Install dev tools"
 	@echo "  make desktop       Install desktop apps"
+	@echo "  make languages     Install compilers and runtimes (build-essential, nodejs, npm)"
 	@echo "  make cli           Install CLI tools"
 	@echo "  make python        Install Python tools"
 	@echo "  make shell         Install fish + plugins"

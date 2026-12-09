@@ -23,4 +23,7 @@ APT += libglib2.0-bin
 # Debian 13). Its boring-sys dependency runs bindgen, which needs libclang.
 CARGO += i3status-rs
 APT += libclang-dev
-i3status-rs: libclang-dev
+# Its other native dependencies (TLS, D-Bus, PulseAudio client API used by
+# the sound block through pipewire-pulse, lm-sensors)
+APT += libssl-dev libdbus-1-dev libpulse-dev libsensors-dev
+i3status-rs: libclang-dev libssl-dev libdbus-1-dev libpulse-dev libsensors-dev
