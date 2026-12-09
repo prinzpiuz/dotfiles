@@ -18,7 +18,7 @@ hm/
 │   ├── rust.mk       # Rust-specific tools
 │   └── languages.mk  # Language runtimes (python3, nodejs, gcc)
 └── desktop/
-    ├── apps.mk       # Desktop apps (firefox, kdenlive, swayimg, vlc)
+    ├── apps.mk       # Desktop apps (kdenlive, swayimg, vlc; Firefox and Chrome are custom targets)
     ├── wm.mk         # Window manager stack (sway, kanshi, fuzzel, dunst)
     ├── audio.mk      # PipeWire audio stack
     └── fonts.mk      # Fonts (JetBrains Mono, FiraCode, Nerd Fonts)

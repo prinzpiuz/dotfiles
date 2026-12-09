@@ -213,16 +213,48 @@ soteria: libgtk-4-dev libpolkit-agent-1-dev
 	@echo "installing/upgrading $@..."
 	@$(CARGO_INSTALL) --locked --git https://github.com/imvaskel/soteria --tag $(SOTERIA_VERSION) soteria
 
+# Mozilla's own APT repo: Debian 13 ships only firefox-esr. The pin makes apt
+# prefer Mozilla's packages over Debian's.
+MOZILLA_KEY := /etc/apt/keyrings/packages.mozilla.org.asc
+MOZILLA_FPR := 35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3
+
+.PHONY: firefox
+firefox:
+	@echo "installing/upgrading $@..."
+	@sudo install -d -m 0755 /etc/apt/keyrings
+	@curl -fsSL https://packages.mozilla.org/apt/repo-signing-key.gpg | sudo tee $(MOZILLA_KEY) > /dev/null
+	@gpg -n -q --import --import-options import-show $(MOZILLA_KEY) | grep -q $(MOZILLA_FPR) \
+		|| { echo "Mozilla key fingerprint is not $(MOZILLA_FPR); not adding the repo"; exit 1; }
+	@echo "deb [signed-by=$(MOZILLA_KEY)] https://packages.mozilla.org/apt mozilla main" \
+		| sudo tee /etc/apt/sources.list.d/mozilla.list > /dev/null
+	@printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' \
+		| sudo tee /etc/apt/preferences.d/mozilla > /dev/null
+	@sudo apt-get update
+	@$(APT_INSTALL) firefox
+
+# Google's signed apt repo, written with the same keyring path and .sources
+# file that Chrome's own maintainer script creates (it rewrites them on
+# install and keeps them through a cron job), so the two never disagree.
+GOOGLE_KEY := /usr/share/keyrings/google-chrome.gpg
+GOOGLE_FPR := EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+
+.PHONY: google-chrome
+google-chrome:
+	@echo "installing/upgrading $@..."
+	@sudo install -d -m 0755 /usr/share/keyrings
+	@curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor | sudo tee $(GOOGLE_KEY) > /dev/null
+	@gpg -n -q --import --import-options import-show $(GOOGLE_KEY) | grep -q $(GOOGLE_FPR) \
+		|| { echo "Google key fingerprint is not $(GOOGLE_FPR); not adding the repo"; exit 1; }
+	@printf 'Types: deb\nURIs: https://dl.google.com/linux/chrome-stable/deb/\nSuites: stable\nComponents: main\nArchitectures: amd64\nSigned-By: $(GOOGLE_KEY)\n' \
+		| sudo tee /etc/apt/sources.list.d/google-chrome.sources > /dev/null
+	@sudo apt-get update
+	@$(APT_INSTALL) google-chrome-stable
+
 .PHONY: tldr
 tldr:
 	@echo "installing/upgrading $@..."
 	@$(APT_INSTALL) tealdeer
 	@tldr --update
-
-.PHONY: mullvad
-mullvad:
-	@echo "installing/upgrading $@..."
-	@echo "Download .deb from https://mullvad.net/download/linux and install with: sudo dpkg -i <file>.deb"
 
 # Manual installs — no scriptable installer; these print where to get the tool
 .PHONY: obsidian
@@ -364,10 +396,10 @@ audio: pipewire-audio wireplumber pipewire-bin
 		exit 1; }
 
 .PHONY: desktop-apps
-desktop-apps: kitty gogh firefox-esr obsidian kdenlive swayimg vlc spotify noisetorch bluetooth-battery
+desktop-apps: kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc spotify noisetorch bluetooth-battery
 
 .PHONY: security
-security: clamav mullvad tailscale bitwarden-cli
+security: clamav tailscale bitwarden-cli
 
 .PHONY: backup
 backup: restic resticprofile
@@ -379,7 +411,7 @@ finance: ledger hledger paisa
 editors: neovim
 
 .PHONY: vpn
-vpn: mullvad tailscale
+vpn: tailscale
 
 .PHONY: input-method
 input-method: ibus ibus-uniemoji python3-levenshtein varnam
