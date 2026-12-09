@@ -26,6 +26,7 @@ finance
 editors
 vpn
 input-method
+system-tools
 clean
 update
 help

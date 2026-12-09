@@ -3,7 +3,7 @@
 APT += sway swaybg swayidle swaylock xwayland kanshi wdisplays
 APT += fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr
 APT += qtwayland5 qt6-wayland
-APT += dunst upower tlp
+APT += dunst upower
 # Networking through nmcli/nmtui (no tray applet), brightness keys, the polkit
 # password prompt (started from the sway config), secret storage and GTK file
 # dialogs.

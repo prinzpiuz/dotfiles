@@ -22,6 +22,7 @@ include desktop/apps.mk
 include desktop/wm.mk
 include desktop/audio.mk
 include desktop/fonts.mk
+include desktop/system.mk
 
 # =============================================================================
 # Package manager commands
@@ -356,8 +357,6 @@ resticprofile:
 	@echo "installing/upgrading $@..."
 	@curl -sfL https://raw.githubusercontent.com/creativeprojects/resticprofile/master/install.sh | sh
 
-# Edits only the command line of Debian's packaged config, keeping its vt and
-# greeter user as shipped.
 # Battery care for the ThinkPad: stop charging at 80% and resume below 75%,
 # which suits a laptop that mostly runs on AC with the lid closed. TLP's
 # other defaults (CPU, PCIe, USB power saving) stay as shipped.
@@ -371,6 +370,8 @@ tlp-setup: tlp
 	@sudo tlp start
 	@sudo tlp-stat -b | grep -E 'Plugin|Supported features|charge_control_(start|end)_threshold'
 
+# Edits only the command line of Debian's packaged config, keeping its vt and
+# greeter user as shipped.
 .PHONY: greetd-setup
 greetd-setup: greetd tuigreet
 	@echo "configuring greetd to start sway via tuigreet..."
@@ -413,7 +414,7 @@ shell: fish vivid homebrew oh-my-fish fisher fish-plugins
 fonts: nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline
 
 .PHONY: wm
-wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp-setup network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup
+wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup
 
 .PHONY: audio
 audio: pipewire-audio wireplumber pipewire-bin
@@ -441,6 +442,9 @@ editors: neovim
 .PHONY: vpn
 vpn: wireguard-tools tailscale
 
+.PHONY: system-tools
+system-tools: tlp-setup thermald fastfetch
+
 .PHONY: input-method
 input-method: ibus ibus-uniemoji python3-levenshtein varnam
 
@@ -451,7 +455,7 @@ input-method: ibus ibus-uniemoji python3-levenshtein varnam
 dev: languages rust-tools cli python node go-tools editors shell
 
 .PHONY: desktop
-desktop: wm audio desktop-apps fonts input-method security
+desktop: wm audio desktop-apps fonts input-method security system-tools
 
 .PHONY: all
 all: dev desktop backup finance dotfiles
@@ -487,6 +491,7 @@ help:
 	@echo "  make fonts         Install fonts"
 	@echo "  make wm            Install window manager stack"
 	@echo "  make audio         Install PipeWire audio stack"
+	@echo "  make system-tools  Install TLP (battery care), thermald, fastfetch"
 	@echo "  make editors       Install Neovim"
 	@echo "  make backup        Install backup tools"
 	@echo "  make security      Install security tools"

@@ -12,7 +12,7 @@ All commands run from `~/hm` (or use `make -C ~/hm <target>` from anywhere).
 | `make <package>` | Install or upgrade one tool, e.g. `make ripgrep` |
 | `make <group>` | Install a group, e.g. `make cli` |
 | `make dev` | languages, rust-tools, cli, python, node, go-tools, editors, shell |
-| `make desktop` | wm, audio, desktop-apps, fonts, input-method, security |
+| `make desktop` | wm, audio, desktop-apps, fonts, input-method, security, system-tools |
 | `make all` | dev, desktop, backup, finance, dotfiles |
 | `./hm.sh` | fzf picker over individual packages (Tab to multi-select, Enter to install, Esc to quit) |
 | `make update` | `sudo apt-get update` |
@@ -34,7 +34,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `shell` | fish vivid homebrew oh-my-fish fisher fish-plugins |
 | `editors` | neovim |
 | `fonts` | nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline |
-| `wm` | sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower tlp-setup network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup |
+| `wm` | sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup |
 | `audio` | pipewire-audio wireplumber pipewire-bin (then checks the PipeWire user services are active) |
 | `desktop-apps` | kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc spotify noisetorch bluetooth-battery |
 | `security` | clamav tailscale bitwarden-cli |
@@ -42,6 +42,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `finance` | ledger hledger paisa |
 | `vpn` | wireguard-tools tailscale |
 | `input-method` | ibus ibus-uniemoji python3-levenshtein varnam |
+| `system-tools` | tlp-setup thermald fastfetch |
 
 `make dotfiles` installs chezmoi and runs `chezmoi init --apply --ssh --branch linux/debian13 prinzpiuz`. `--ssh` clones over SSH, so chezmoi's auto-push works; your SSH key must be in place first.
 
@@ -52,7 +53,7 @@ hm/
   makefile        generators, custom install targets, groups, help
   hm.sh           fzf picker
   dev/            cli.mk python.mk node.mk go.mk rust.mk languages.mk
-  desktop/        apps.mk wm.mk audio.mk fonts.mk
+  desktop/        apps.mk wm.mk audio.mk fonts.mk system.mk
 ```
 
 ## Adding a package
