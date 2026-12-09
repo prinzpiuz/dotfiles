@@ -263,11 +263,6 @@ obsidian:
 	@echo "installing/upgrading $@..."
 	@echo "Download the .deb from https://obsidian.md/ and install with: sudo dpkg -i <file>.deb"
 
-.PHONY: spotify
-spotify:
-	@echo "installing/upgrading $@..."
-	@echo "Install from https://www.spotify.com/ (not in Debian repos)"
-
 .PHONY: adw-gtk3
 adw-gtk3:
 	@echo "installing/upgrading $@..."
@@ -420,7 +415,7 @@ audio: pipewire-audio wireplumber pipewire-bin
 		exit 1; }
 
 .PHONY: desktop-apps
-desktop-apps: kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc spotify noisetorch bluetooth-battery
+desktop-apps: kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc noisetorch bluetooth-battery
 
 .PHONY: security
 security: clamav tailscale bitwarden-cli

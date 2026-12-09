@@ -8,5 +8,5 @@ APT += wireguard-tools
 
 # Package name overrides
 
-# Firefox, Google Chrome, Spotify, Obsidian — installed via .deb or custom scripts
+# Firefox, Google Chrome, Obsidian — installed via .deb or custom scripts
 # See custom targets in Makefile
