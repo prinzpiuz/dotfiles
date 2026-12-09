@@ -44,8 +44,6 @@ fish_add_path $VOLTA_HOME/bin
 set --universal --export EDITOR "code --wait"
 
 # #general
-set --universal --export XDG_RUNTIME_DIR "/run/user/$UID"
-set --universal --export DBUS_SESSION_BUS_ADDRESS "unix:path=$XDG_RUNTIME_DIR/bus"
 
 #ledger
 set --universal --export PAISA_CONFIG "$HOME/prinzpiuz-notes/prinzpiuz-notes/Notes/Finance/paisa/paisa.yaml"

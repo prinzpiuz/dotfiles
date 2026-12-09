@@ -156,6 +156,9 @@ fish-plugins: fisher
 	@fish -c "fisher install meaningful-ooo/sponge"
 	@fish -c "fisher install franciscolourenco/done"
 	@fish -c "fisher install ilancosman/tide@v6"
+	@# Reproduces the tide prompt that used to live in a chezmoi-managed
+	@# fish_variables (all 159 tide_* values match).
+	@fish -c "tide configure --auto --style=Lean --prompt_colors='True color' --show_time=No --lean_prompt_height='Two lines' --prompt_connection=Dotted --prompt_connection_andor_frame_color=Darkest --prompt_spacing=Sparse --icons='Few icons' --transient=No"
 
 # Homebrew's installer asks for build-essential (compilers for bottles built
 # from source). PATH is set by ~/.config/fish/conf.d/brew.fish, so the
