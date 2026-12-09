@@ -431,7 +431,7 @@ audio: pipewire-audio wireplumber pipewire-bin
 desktop-apps: kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc noisetorch bluetooth-battery
 
 .PHONY: security
-security: clamav tailscale bitwarden-cli
+security: tailscale bitwarden-cli
 
 .PHONY: backup
 backup: restic resticprofile

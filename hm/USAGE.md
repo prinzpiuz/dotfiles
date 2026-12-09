@@ -37,7 +37,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `wm` | sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup |
 | `audio` | pipewire-audio wireplumber pipewire-bin (then checks the PipeWire user services are active) |
 | `desktop-apps` | kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc noisetorch bluetooth-battery |
-| `security` | clamav tailscale bitwarden-cli |
+| `security` | tailscale bitwarden-cli |
 | `backup` | restic resticprofile |
 | `finance` | ledger hledger paisa |
 | `vpn` | wireguard-tools tailscale |
