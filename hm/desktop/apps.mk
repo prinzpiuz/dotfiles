@@ -3,6 +3,8 @@ APT += kdenlive swayimg vlc
 APT += ibus python3-levenshtein
 APT += bluez
 APT += clamav
+# WireGuard VPNs run through NetworkManager; wg shows tunnel state
+APT += wireguard-tools
 
 # Package name overrides
 

@@ -27,7 +27,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 |-------|---------|
 | `cli` | ripgrep jq bat fzf htop fd fish tree-sitter-cli copyq tldr git git-extras inotify-tools smartmontools |
 | `python` | uv ruff |
-| `node` | prettier typescript bitwarden-cli |
+| `node` | prettier typescript |
 | `go-tools` | golang-go goimports librespeed ssh-manager |
 | `rust-tools` | rustup stylua eza zoxide yazi |
 | `shell` | fish vivid homebrew oh-my-fish fisher fish-plugins |
@@ -39,7 +39,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `security` | clamav tailscale bitwarden-cli |
 | `backup` | restic resticprofile |
 | `finance` | ledger hledger paisa |
-| `vpn` | tailscale |
+| `vpn` | wireguard-tools tailscale |
 | `input-method` | ibus ibus-uniemoji python3-levenshtein varnam |
 
 `make dotfiles` installs chezmoi and runs `chezmoi init --apply --ssh --branch linux/debian13 prinzpiuz`. `--ssh` clones over SSH, so chezmoi's auto-push works; your SSH key must be in place first.

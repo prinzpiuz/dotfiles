@@ -331,10 +331,20 @@ font-awesome-6:
 	@fc-cache -f
 	@fc-list | grep 'Font Awesome 6'
 
+# Bitwarden's standalone `bw` binary (no Node.js needed). Pinned with the
+# release's SHA-256; bump both together from the cli-v* release on GitHub.
+# The zip is streamed into Python, which checks the hash and writes bw.
+BW_VERSION := 2026.11.1
+BW_SHA256  := 4c074b8d7a4365075d6628a224f65f29e6797d806b0896850973997464346622
+BW_DIR     := $(HOME)/.local/bin
+
 .PHONY: bitwarden-cli
 bitwarden-cli:
 	@echo "installing/upgrading $@..."
-	@$(NPM_INSTALL) @bitwarden/cli
+	@mkdir -p $(BW_DIR)
+	@curl -fsSL https://github.com/bitwarden/clients/releases/download/cli-v$(BW_VERSION)/bw-bit-linux-$(BW_VERSION).zip \
+		| python3 -c 'import hashlib, io, os, sys, zipfile; d = sys.stdin.buffer.read(); h = hashlib.sha256(d).hexdigest(); h == sys.argv[2] or sys.exit(f"bw zip sha256 {h} != expected {sys.argv[2]}"); p = os.path.join(sys.argv[1], "bw"); open(p, "wb").write(zipfile.ZipFile(io.BytesIO(d)).read("bw")); os.chmod(p, 0o755)' $(BW_DIR) $(BW_SHA256)
+	@$(BW_DIR)/bw --version
 
 .PHONY: ssh-manager
 ssh-manager:
@@ -370,7 +380,7 @@ cli: ripgrep jq bat fzf htop fd fish tree-sitter-cli copyq tldr git git-extras i
 python: uv ruff
 
 .PHONY: node
-node: prettier typescript bitwarden-cli
+node: prettier typescript
 
 .PHONY: go-tools
 go-tools: golang-go goimports librespeed ssh-manager
@@ -411,7 +421,7 @@ finance: ledger hledger paisa
 editors: neovim
 
 .PHONY: vpn
-vpn: tailscale
+vpn: wireguard-tools tailscale
 
 .PHONY: input-method
 input-method: ibus ibus-uniemoji python3-levenshtein varnam
