@@ -303,11 +303,6 @@ bluetooth-battery:
 	@echo "installing/upgrading $@..."
 	@echo "Install from https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level (needs bluez; for pybluez errors see https://github.com/pybluez/pybluez/issues/431#issuecomment-2167508291)"
 
-.PHONY: librespeed
-librespeed:
-	@echo "installing/upgrading $@..."
-	@$(GO_INSTALL) github.com/librespeed/speedtest-cli/cmd/librespeed-cli@latest
-
 .PHONY: nerd-fonts
 nerd-fonts: wget unzip
 	@echo "installing FiraCode Nerd Font..."
@@ -402,7 +397,7 @@ python: uv ruff
 node: prettier typescript
 
 .PHONY: go-tools
-go-tools: golang-go goimports librespeed ssh-manager
+go-tools: golang-go goimports ssh-manager
 
 .PHONY: rust-tools
 rust-tools: rustup stylua eza zoxide yazi
@@ -443,7 +438,7 @@ editors: neovim
 vpn: wireguard-tools tailscale
 
 .PHONY: system-tools
-system-tools: tlp-setup thermald fastfetch
+system-tools: tlp-setup fastfetch
 
 .PHONY: input-method
 input-method: ibus ibus-uniemoji python3-levenshtein varnam
@@ -491,7 +486,7 @@ help:
 	@echo "  make fonts         Install fonts"
 	@echo "  make wm            Install window manager stack"
 	@echo "  make audio         Install PipeWire audio stack"
-	@echo "  make system-tools  Install TLP (battery care), thermald, fastfetch"
+	@echo "  make system-tools  Install TLP (battery care), fastfetch"
 	@echo "  make editors       Install Neovim"
 	@echo "  make backup        Install backup tools"
 	@echo "  make security      Install security tools"
