@@ -21,7 +21,7 @@ bindsym $mod+Return exec $term
 bindsym $mod+Shift+q kill
 
 #wallpaper
-output * bg /home/prinzpiuz/solarSystem4k.png fill
+output * bg /home/prinzpiuz/wallpapers/solarSystem4k.png fill
 
 # Displays: kanshi applies per-setup layouts and scales (replaces xrandr scripts
 # and Xft.dpi). Restarting it re-detects outputs after a cable/HDMI switch.
