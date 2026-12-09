@@ -124,6 +124,18 @@ kitty:
 	@echo "installing/upgrading $@..."
 	@curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
 	@sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator $(HOME)/.local/kitty.app/bin/kitty 100
+	@echo ""
+	@echo "kitty installed in $(HOME)/.local/kitty.app. Next steps:"
+	@echo "  1. Put kitty and kitten on PATH (the fish abbrs and git difftool call 'kitty'):"
+	@echo "       ln -sf ~/.local/kitty.app/bin/kitty ~/.local/kitty.app/bin/kitten ~/.local/bin/"
+	@echo "  2. Add the desktop entries so fuzzel lists kitty:"
+	@echo "       cp ~/.local/kitty.app/share/applications/kitty*.desktop ~/.local/share/applications/"
+	@echo "       sed -i \"s|Icon=kitty|Icon=$(HOME)/.local/kitty.app/share/icons/hicolor/256x256/apps/kitty.png|g\" ~/.local/share/applications/kitty*.desktop"
+	@echo "       sed -i \"s|Exec=kitty|Exec=$(HOME)/.local/kitty.app/bin/kitty|g\" ~/.local/share/applications/kitty*.desktop"
+	@echo "  3. Install the font kitty.conf uses (FiraCode Nerd Font): make nerd-fonts"
+	@echo "     Check: kitty +list-fonts | grep 'FiraCode Nerd Font'"
+	@echo "  4. Apply the config from chezmoi (~/.config/kitty): chezmoi apply -v ~/.config/kitty"
+	@echo "  5. Reload sway (Mod+Shift+c), then open kitty with Mod+Return."
 
 .PHONY: uv
 uv:
