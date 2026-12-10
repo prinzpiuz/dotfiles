@@ -376,6 +376,23 @@ tlp-setup: tlp
 	@sudo tlp start
 	@sudo tlp-stat -b | grep -E 'Plugin|Supported features|charge_control_(start|end)_threshold'
 
+# GRUB menu background. The image is copied into /boot/grub so GRUB does not
+# depend on the home folder; Debian's update-grub reads every
+# /etc/default/grub.d/*.cfg, so /etc/default/grub itself stays as shipped.
+# GRUB stretches the 1920x1080 image to the screen.
+GRUB_BG_SRC := $(HOME)/wallpapers/debian_logo4k.png
+GRUB_BG     := /boot/grub/debian_logo4k.png
+
+.PHONY: grub-background
+grub-background:
+	@test -f $(GRUB_BG_SRC) || { echo "$(GRUB_BG_SRC) not found: run 'chezmoi apply' first"; exit 1; }
+	@sudo install -m 644 $(GRUB_BG_SRC) $(GRUB_BG)
+	@sudo install -d /etc/default/grub.d
+	@printf '# Written by hm (make grub-background)\nGRUB_BACKGROUND="$(GRUB_BG)"\n' \
+		| sudo tee /etc/default/grub.d/background.cfg > /dev/null
+	@sudo update-grub
+	@sudo grep -n 'background_image' /boot/grub/grub.cfg
+
 # Edits only the command line of Debian's packaged config, keeping its vt and
 # greeter user as shipped.
 .PHONY: greetd-setup
@@ -449,7 +466,7 @@ editors: neovim
 vpn: wireguard-tools tailscale
 
 .PHONY: system-tools
-system-tools: tlp-setup fastfetch bat-setup
+system-tools: tlp-setup fastfetch bat-setup grub-background
 
 .PHONY: input-method
 input-method: ibus ibus-uniemoji python3-levenshtein varnam
@@ -497,7 +514,7 @@ help:
 	@echo "  make fonts         Install fonts"
 	@echo "  make wm            Install window manager stack"
 	@echo "  make audio         Install PipeWire audio stack and Easy Effects"
-	@echo "  make system-tools  Install TLP (battery care), fastfetch, bat"
+	@echo "  make system-tools  Install TLP (battery care), fastfetch, bat, GRUB background"
 	@echo "  make editors       Install Neovim"
 	@echo "  make backup        Install backup tools"
 	@echo "  make security      Install security tools"
