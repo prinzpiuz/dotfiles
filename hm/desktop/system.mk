@@ -1,3 +1,3 @@
-# Laptop power management, plus system info. tlp is configured by the
-# tlp-setup target in makefile.
-APT += tlp fastfetch
+# Laptop power management, system info and bat. tlp is configured by the
+# tlp-setup target in makefile; bat-setup links Debian's batcat as bat.
+APT += tlp fastfetch bat

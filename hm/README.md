@@ -11,7 +11,7 @@ hm/
 ├── Makefile          # Main file — generators, custom installs, groups
 ├── hm.sh             # Interactive fuzzy installer (uses fzf)
 ├── dev/
-│   ├── cli.mk        # CLI tools (ripgrep, fzf, bat, eza, etc.)
+│   ├── cli.mk        # CLI tools (ripgrep, fzf, eza, etc.)
 │   ├── python.mk     # Python tools (ruff via uv)
 │   ├── node.mk       # Node tools (prettier, typescript)
 │   ├── go.mk         # Go tools (goimports)

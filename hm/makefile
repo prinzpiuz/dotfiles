@@ -359,6 +359,14 @@ resticprofile:
 # which suits a laptop that mostly runs on AC with the lid closed. TLP's
 # other defaults (CPU, PCIe, USB power saving) stay as shipped.
 # `tlp fullcharge` charges to 100% once, e.g. before travelling.
+# Debian installs bat as /usr/bin/batcat (the name bat is taken by another
+# package). The fish cat alias and the fzf previews call `bat`.
+.PHONY: bat-setup
+bat-setup: bat
+	@mkdir -p $(HOME)/.local/bin
+	@ln -sf /usr/bin/batcat $(HOME)/.local/bin/bat
+	@echo "linked ~/.local/bin/bat -> /usr/bin/batcat"
+
 .PHONY: tlp-setup
 tlp-setup: tlp
 	@echo "configuring TLP charge thresholds..."
@@ -391,7 +399,7 @@ dotfiles: chezmoi
 languages: build-essential gcc make python3 nodejs npm
 
 .PHONY: cli
-cli: ripgrep jq bat fzf htop fd fish tree-sitter-cli copyq tldr git git-extras inotify-tools smartmontools gh
+cli: ripgrep jq fzf htop fd fish tree-sitter-cli copyq tldr git git-extras inotify-tools smartmontools gh
 
 .PHONY: python
 python: uv ruff
@@ -441,7 +449,7 @@ editors: neovim
 vpn: wireguard-tools tailscale
 
 .PHONY: system-tools
-system-tools: tlp-setup fastfetch
+system-tools: tlp-setup fastfetch bat-setup
 
 .PHONY: input-method
 input-method: ibus ibus-uniemoji python3-levenshtein varnam
@@ -489,7 +497,7 @@ help:
 	@echo "  make fonts         Install fonts"
 	@echo "  make wm            Install window manager stack"
 	@echo "  make audio         Install PipeWire audio stack and Easy Effects"
-	@echo "  make system-tools  Install TLP (battery care), fastfetch"
+	@echo "  make system-tools  Install TLP (battery care), fastfetch, bat"
 	@echo "  make editors       Install Neovim"
 	@echo "  make backup        Install backup tools"
 	@echo "  make security      Install security tools"

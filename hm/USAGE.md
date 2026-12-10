@@ -26,7 +26,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | Group | Targets |
 |-------|---------|
 | `languages` | build-essential gcc make python3 nodejs npm |
-| `cli` | ripgrep jq bat fzf htop fd fish tree-sitter-cli copyq tldr git git-extras inotify-tools smartmontools gh |
+| `cli` | ripgrep jq fzf htop fd fish tree-sitter-cli copyq tldr git git-extras inotify-tools smartmontools gh |
 | `python` | uv ruff |
 | `node` | prettier typescript |
 | `go-tools` | golang-go goimports ssh-manager |
@@ -42,7 +42,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `finance` | ledger hledger paisa |
 | `vpn` | wireguard-tools tailscale |
 | `input-method` | ibus ibus-uniemoji python3-levenshtein varnam |
-| `system-tools` | tlp-setup fastfetch |
+| `system-tools` | tlp-setup fastfetch bat-setup |
 
 `make dotfiles` installs chezmoi and runs `chezmoi init --apply --ssh --branch linux/debian13 prinzpiuz`. `--ssh` clones over SSH, so chezmoi's auto-push works; your SSH key must be in place first.
 
