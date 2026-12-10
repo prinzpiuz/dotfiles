@@ -42,7 +42,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `finance` | ledger hledger paisa |
 | `vpn` | wireguard-tools tailscale |
 | `input-method` | ibus ibus-uniemoji python3-levenshtein varnam |
-| `system-tools` | tlp-setup fastfetch bat-setup grub-background |
+| `system-tools` | tlp-setup fastfetch bat-setup grub-background docker |
 
 `make dotfiles` installs chezmoi and runs `chezmoi init --apply --ssh --branch linux/debian13 prinzpiuz`. `--ssh` clones over SSH, so chezmoi's auto-push works; your SSH key must be in place first.
 

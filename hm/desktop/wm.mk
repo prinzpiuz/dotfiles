@@ -21,9 +21,23 @@ APT += libglib2.0-bin
 
 # i3status-rust works with swaybar unchanged; it is a cargo package (not in
 # Debian 13). Its boring-sys dependency runs bindgen, which needs libclang.
-CARGO += i3status-rs
 APT += libclang-dev
 # Its other native dependencies (TLS, D-Bus, PulseAudio client API used by
 # the sound block through pipewire-pulse, lm-sensors)
 APT += libssl-dev libdbus-1-dev libpulse-dev libsensors-dev
+# cargo installs only the binary. The icon sets (icons = "awesome6") and
+# themes are data files that upstream's install.sh copies from the crate's
+# files/ folder to ~/.local/share/i3status-rust; without them the bar shows
+# "Icon set 'awesome6' not found". The version is pinned so the crate source
+# folder in the cargo registry has a known name.
+I3RS_VERSION := 0.36.2
+.PHONY: i3status-rs
 i3status-rs: libclang-dev libssl-dev libdbus-1-dev libpulse-dev libsensors-dev
+	@echo "installing/upgrading $@..."
+	@$(CARGO_INSTALL) --locked i3status-rs --version $(I3RS_VERSION)
+	@src=$$(ls -d $(HOME)/.cargo/registry/src/*/i3status-rs-$(I3RS_VERSION) | head -n 1) \
+		&& test -d "$$src/files" \
+		&& mkdir -p $(HOME)/.local/share/i3status-rust \
+		&& cp -r "$$src"/files/* $(HOME)/.local/share/i3status-rust/ \
+		|| { echo "i3status-rs $(I3RS_VERSION) source not found in ~/.cargo/registry/src"; exit 1; }
+	@ls $(HOME)/.local/share/i3status-rust/icons/awesome6.toml

@@ -264,6 +264,31 @@ google-chrome:
 	@sudo apt-get update
 	@$(APT_INSTALL) google-chrome-stable
 
+# Docker's apt repo, as in https://docs.docker.com/engine/install/debian/.
+# Debian's docker.io lags behind and has no compose/buildx plugins.
+DOCKER_KEY := /etc/apt/keyrings/docker.asc
+DOCKER_FPR := 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
+
+.PHONY: docker
+docker:
+	@echo "installing/upgrading $@..."
+	@sudo install -d -m 0755 /etc/apt/keyrings
+	@curl -fsSL https://download.docker.com/linux/debian/gpg | sudo tee $(DOCKER_KEY) > /dev/null
+	@gpg -n -q --import --import-options import-show $(DOCKER_KEY) | grep -q $(DOCKER_FPR) \
+		|| { echo "Docker key fingerprint is not $(DOCKER_FPR); not adding the repo"; exit 1; }
+	@printf 'Types: deb\nURIs: https://download.docker.com/linux/debian\nSuites: %s\nComponents: stable\nArchitectures: %s\nSigned-By: $(DOCKER_KEY)\n' \
+		"$$(. /etc/os-release && echo $$VERSION_CODENAME)" "$$(dpkg --print-architecture)" \
+		| sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null
+	@sudo apt-get update
+	@$(APT_INSTALL) docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+	@systemctl is-active docker
+	@echo ""
+	@echo "Docker installed. 'docker' needs sudo until you join the docker group."
+	@echo "The docker group gives root-equivalent access. To join it (also needed by"
+	@echo "the i3status-rs docker block):"
+	@echo "  sudo usermod -aG docker $(USER)   then log out and back in"
+	@echo "  Check: docker run --rm hello-world"
+
 # Microsoft's apt repo, as in https://code.visualstudio.com/docs/setup/linux.
 # The preseed stops code's postinst from adding a second copy of the repo.
 # Settings, keybindings, profile script and setup guide come from chezmoi
@@ -397,7 +422,13 @@ bat-setup: bat
 	@echo "linked ~/.local/bin/bat -> /usr/bin/batcat"
 
 .PHONY: tlp-setup
+# TLP's _BAT0 qualifier means "main battery", whatever its name in
+# /sys/class/power_supply (BAT0, BAT1, BATT...), so it is not detected here;
+# see /etc/tlp.conf, "Battery Care". The check only stops on machines
+# without a battery.
 tlp-setup: tlp
+	@grep -lx Battery /sys/class/power_supply/*/type > /dev/null 2>&1 \
+		|| { echo "no battery found in /sys/class/power_supply; charge thresholds not set"; exit 1; }
 	@echo "configuring TLP charge thresholds..."
 	@printf '# Written by hm (make tlp-setup)\nSTART_CHARGE_THRESH_BAT0=75\nSTOP_CHARGE_THRESH_BAT0=80\n' \
 		| sudo tee /etc/tlp.d/01-battery-care.conf > /dev/null
@@ -511,7 +542,7 @@ editors: neovim vscode
 vpn: wireguard-tools tailscale
 
 .PHONY: system-tools
-system-tools: tlp-setup fastfetch bat-setup grub-background
+system-tools: tlp-setup fastfetch bat-setup grub-background docker
 
 .PHONY: input-method
 input-method: ibus ibus-uniemoji python3-levenshtein varnam
@@ -559,7 +590,7 @@ help:
 	@echo "  make fonts         Install fonts"
 	@echo "  make wm            Install window manager stack"
 	@echo "  make audio         Install PipeWire audio stack and Easy Effects"
-	@echo "  make system-tools  Install TLP (battery care), fastfetch, bat, GRUB background"
+	@echo "  make system-tools  Install TLP (battery care), fastfetch, bat, GRUB background, Docker"
 	@echo "  make editors       Install Neovim and VS Code"
 	@echo "  make backup        Install backup tools"
 	@echo "  make security      Install security tools"
