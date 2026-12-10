@@ -301,11 +301,6 @@ paisa:
 	@echo "installing/upgrading $@..."
 	@echo "Install from https://paisa.fyi/"
 
-.PHONY: noisetorch
-noisetorch:
-	@echo "installing/upgrading $@..."
-	@echo "Install from https://github.com/noisetorch/NoiseTorch"
-
 .PHONY: bluetooth-battery
 bluetooth-battery:
 	@echo "installing/upgrading $@..."
@@ -420,7 +415,7 @@ fonts: nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-
 wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup
 
 .PHONY: audio
-audio: pipewire-audio wireplumber pipewire-bin
+audio: pipewire-audio wireplumber pipewire-bin easyeffects
 	@systemctl --user is-active pipewire.service pipewire-pulse.service wireplumber.service || { \
 		echo "PipeWire is not running in this login session. Run:"; \
 		echo "  systemctl --user enable --now pipewire.socket pipewire-pulse.socket wireplumber.service"; \
@@ -428,7 +423,7 @@ audio: pipewire-audio wireplumber pipewire-bin
 		exit 1; }
 
 .PHONY: desktop-apps
-desktop-apps: kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc noisetorch bluetooth-battery
+desktop-apps: kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc bluetooth-battery
 
 .PHONY: security
 security: tailscale bitwarden-cli
@@ -493,7 +488,7 @@ help:
 	@echo "  make shell         Install fish + plugins"
 	@echo "  make fonts         Install fonts"
 	@echo "  make wm            Install window manager stack"
-	@echo "  make audio         Install PipeWire audio stack"
+	@echo "  make audio         Install PipeWire audio stack and Easy Effects"
 	@echo "  make system-tools  Install TLP (battery care), fastfetch"
 	@echo "  make editors       Install Neovim"
 	@echo "  make backup        Install backup tools"
