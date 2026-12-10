@@ -74,11 +74,11 @@ bindsym $mod+space focus mode_toggle
 
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.
-set $ws1 ""
-set $ws2 ""
-set $ws3 ""
-set $ws4 "Notes"
-set $ws5 "Misc"
+set $ws1 ""
+set $ws2 ""
+set $ws3 ""
+set $ws4 ""
+set $ws5 ""
 set $ws6 "Files"
 set $ws7 "7"
 set $ws8 "8"
@@ -132,7 +132,7 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 bar {
-        font pango:DejaVu Sans Mono, Font Awesome 6 8
+        font pango:DejaVu Sans Mono, Font Awesome 6 Free Solid, Font Awesome 6 Brands 8
         status_command /home/prinzpiuz/.cargo/bin/i3status-rs /home/prinzpiuz/.config/i3status-rust/config.toml
         colors {
                 separator #666666
