@@ -54,6 +54,7 @@ hm/
   hm.sh           fzf picker
   dev/            cli.mk python.mk node.mk go.mk rust.mk languages.mk
   desktop/        apps.mk wm.mk audio.mk fonts.mk system.mk
+  greetd/         login screen files installed by greetd-setup (launcher, sway config, CSS)
 ```
 
 ## Adding a package

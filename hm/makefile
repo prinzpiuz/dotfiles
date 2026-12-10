@@ -393,14 +393,27 @@ grub-background:
 	@sudo update-grub
 	@sudo grep -n 'background_image' /boot/grub/grub.cfg
 
-# Edits only the command line of Debian's packaged config, keeping its vt and
-# greeter user as shipped.
+# Login screen: nwg-hello (graphical, Debian wallpaper, native resolution on
+# each screen) under a minimal sway session, with tuigreet as the fallback when
+# that fails. The launcher, sway config and CSS live in greetd/ next to this
+# makefile. Edits only the command line of Debian's packaged greetd config,
+# keeping its vt and greeter user as shipped.
+GREETD_FILES := $(CURDIR)/greetd
+
 .PHONY: greetd-setup
-greetd-setup: greetd tuigreet
-	@echo "configuring greetd to start sway via tuigreet..."
-	@sudo sed -i 's|^command = .*|command = "tuigreet --time --remember --cmd sway"|' /etc/greetd/config.toml
+greetd-setup: greetd tuigreet nwg-hello sway
+	@echo "configuring greetd: nwg-hello under sway, tuigreet as fallback..."
+	@test -f $(GRUB_BG_SRC) || { echo "$(GRUB_BG_SRC) not found: run 'chezmoi apply' first"; exit 1; }
+	@sudo install -m 755 $(GREETD_FILES)/greetd-greeter /usr/local/bin/greetd-greeter
+	@sudo install -m 644 $(GREETD_FILES)/nwg-hello-sway.conf /etc/greetd/nwg-hello-sway.conf
+	@sudo install -m 644 $(GREETD_FILES)/nwg-hello.css /etc/nwg-hello/nwg-hello.css
+	@sudo install -m 644 $(GRUB_BG_SRC) /etc/nwg-hello/debian_logo4k.png
+	@sudo sed -i 's|^command = .*|command = "/usr/local/bin/greetd-greeter"|' /etc/greetd/config.toml
 	@grep -n '^command' /etc/greetd/config.toml
 	@sudo systemctl enable greetd
+	@echo "Takes effect at the next login screen (log out, or reboot)."
+	@echo "If the graphical login fails, tuigreet appears instead; see why with:"
+	@echo "  sudo journalctl -b -u greetd | grep greetd-greeter"
 
 .PHONY: dotfiles
 dotfiles: chezmoi
