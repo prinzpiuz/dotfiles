@@ -355,11 +355,6 @@ paisa:
 	@echo "installing/upgrading $@..."
 	@echo "Install from https://paisa.fyi/"
 
-.PHONY: bluetooth-battery
-bluetooth-battery:
-	@echo "installing/upgrading $@..."
-	@echo "Install from https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level (needs bluez; for pybluez errors see https://github.com/pybluez/pybluez/issues/431#issuecomment-2167508291)"
-
 .PHONY: nerd-fonts
 nerd-fonts: wget unzip
 	@echo "installing FiraCode Nerd Font..."
@@ -524,7 +519,7 @@ audio: pipewire-audio wireplumber pipewire-bin easyeffects
 		exit 1; }
 
 .PHONY: desktop-apps
-desktop-apps: kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc bluetooth-battery
+desktop-apps: kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc bluez bluetui
 
 .PHONY: security
 security: tailscale bitwarden-cli

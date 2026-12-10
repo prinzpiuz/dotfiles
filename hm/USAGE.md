@@ -36,7 +36,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `fonts` | nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline |
 | `wm` | sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup |
 | `audio` | pipewire-audio wireplumber pipewire-bin easyeffects (then checks the PipeWire user services are active) |
-| `desktop-apps` | kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc bluetooth-battery |
+| `desktop-apps` | kitty gogh firefox google-chrome obsidian kdenlive swayimg vlc bluez bluetui |
 | `security` | tailscale bitwarden-cli |
 | `backup` | restic resticprofile |
 | `finance` | ledger hledger paisa |
@@ -115,6 +115,6 @@ hm/
 
 ## Other notes
 
-- Manual targets only print where to get the tool; nothing is installed: obsidian, adw-gtk3, ibus-uniemoji, varnam, gogh, paisa, bluetooth-battery.
+- Manual targets only print where to get the tool; nothing is installed: obsidian, adw-gtk3, ibus-uniemoji, varnam, gogh, paisa.
 - `make neovim` replaces `/opt/nvim-linux-x86_64` and symlinks `/usr/local/bin/nvim`.
 - The whole `~/hm` directory is managed by chezmoi. Edit files through `chezmoi edit`, or run `chezmoi re-add` after editing in place; that commits and pushes to GitHub.

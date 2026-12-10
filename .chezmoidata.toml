@@ -1,0 +1,3 @@
+# Bluetooth headphones. The MAC belongs to the headset, so it is the same on
+# every laptop. Used by the i3status-rs bluetooth block and the fish `bt` abbr.
+headphones_mac = "80:C3:BA:4F:A9:94"

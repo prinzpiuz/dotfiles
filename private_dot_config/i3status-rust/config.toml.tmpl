@@ -67,17 +67,13 @@ format_alt = " $icon $min min, $max max, $average avg "
 interval = 10
 chip = "*-isa-*"
 
+# Headphones. The battery level comes from BlueZ ($percentage); it is absent
+# when the headset does not report it. The MAC is in .chezmoidata.toml.
 [[block]]
 block = "bluetooth"
-mac = "80:C3:BA:4F:A9:94"
+mac = "{{ .headphones_mac }}"
 disconnected_format = " \uf294 "
-format = " $icon "
-
-
-[[block]]
-block = "custom"
-command = ''' /home/prinzpiuz/.local/bin/bluetooth_battery 80:C3:BA:4F:A9:94 | awk '{ print $6 }' '''
-format = " \uf5df $text.pango-str() "
+format = " $icon{ $percentage|} "
 
 # TODO(new machine): sink names below are from the old hardware. List the new
 # ones with `wpctl status` (names via `wpctl inspect <id>`, node.name). PipeWire names Bluetooth sinks
