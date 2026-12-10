@@ -264,6 +264,35 @@ google-chrome:
 	@sudo apt-get update
 	@$(APT_INSTALL) google-chrome-stable
 
+# Microsoft's apt repo, as in https://code.visualstudio.com/docs/setup/linux.
+# The preseed stops code's postinst from adding a second copy of the repo.
+# Settings, keybindings, profile script and setup guide come from chezmoi
+# (~/.config/Code/User).
+MS_KEY := /usr/share/keyrings/microsoft.gpg
+MS_FPR := BC528686B50D79E339D3721CEB3E94ADBE1229CF
+VSCODE_USER := $(HOME)/.config/Code/User
+
+.PHONY: vscode
+vscode:
+	@echo "installing/upgrading $@..."
+	@sudo install -d -m 0755 /usr/share/keyrings
+	@curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee $(MS_KEY) > /dev/null
+	@gpg -n -q --import --import-options import-show $(MS_KEY) | grep -q $(MS_FPR) \
+		|| { echo "Microsoft key fingerprint is not $(MS_FPR); not adding the repo"; exit 1; }
+	@printf 'Types: deb\nURIs: https://packages.microsoft.com/repos/code\nSuites: stable\nComponents: main\nArchitectures: amd64,arm64,armhf\nSigned-By: $(MS_KEY)\n' \
+		| sudo tee /etc/apt/sources.list.d/vscode.sources > /dev/null
+	@echo "code code/add-microsoft-repo boolean false" | sudo debconf-set-selections
+	@sudo apt-get update
+	@$(APT_INSTALL) code
+	@echo ""
+	@echo "VS Code installed. Next steps (details: $(VSCODE_USER)/utils/vscode-setup.md, section 10.2):"
+	@echo "  1. Apply the config from chezmoi: chezmoi apply -v ~/.config/Code ~/.config/fish/functions/code.fish"
+	@echo "  2. Open VS Code once, then close it."
+	@echo "  3. Create the profiles Flutter, JS, Python, Go (Profiles: New Profile, Copy from: None,"
+	@echo "     Settings, Keyboard Shortcuts, Snippets and Tasks set to 'Use Default profile')."
+	@echo "  4. Install the extensions: bash $(VSCODE_USER)/utils/setup-profiles.sh"
+	@echo "     Check: code --profile Python --list-extensions"
+
 .PHONY: tldr
 tldr:
 	@echo "installing/upgrading $@..."
@@ -476,7 +505,7 @@ backup: restic resticprofile
 finance: ledger hledger paisa
 
 .PHONY: editors
-editors: neovim
+editors: neovim vscode
 
 .PHONY: vpn
 vpn: wireguard-tools tailscale
@@ -531,7 +560,7 @@ help:
 	@echo "  make wm            Install window manager stack"
 	@echo "  make audio         Install PipeWire audio stack and Easy Effects"
 	@echo "  make system-tools  Install TLP (battery care), fastfetch, bat, GRUB background"
-	@echo "  make editors       Install Neovim"
+	@echo "  make editors       Install Neovim and VS Code"
 	@echo "  make backup        Install backup tools"
 	@echo "  make security      Install security tools"
 	@echo "  make dotfiles      Initialize dotfiles with chezmoi"

@@ -32,7 +32,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `go-tools` | golang-go goimports ssh-manager |
 | `rust-tools` | rustup stylua eza zoxide yazi |
 | `shell` | fish vivid homebrew oh-my-fish fisher fish-plugins |
-| `editors` | neovim |
+| `editors` | neovim vscode |
 | `fonts` | nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline |
 | `wm` | sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup |
 | `audio` | pipewire-audio wireplumber pipewire-bin easyeffects (then checks the PipeWire user services are active) |
