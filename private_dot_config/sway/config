@@ -275,6 +275,17 @@ set $laptop_kbd "1:1:AT_Translated_Set_2_keyboard"
 bindswitch --reload --locked lid:on input $laptop_kbd events disabled
 bindswitch --reload --locked lid:off input $laptop_kbd events enabled
 
+# Touchpad. type:touchpad matches any laptop's touchpad, so no device name.
+# Tap: 1 finger = left click, 2 = right, 3 = middle (lrm). Two quick taps
+# are a double click (selects a word). Tap, then touch again and move =
+# drag (selects text, moves windows). dwt ignores the pad while typing.
+input type:touchpad {
+    tap enabled
+    tap_button_map lrm
+    drag enabled
+    dwt enabled
+}
+
 # Laptop brightness keys
 bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
