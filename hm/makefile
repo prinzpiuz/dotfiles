@@ -407,6 +407,9 @@ greetd-setup: greetd tuigreet nwg-hello sway
 	@sudo install -m 755 $(GREETD_FILES)/greetd-greeter /usr/local/bin/greetd-greeter
 	@sudo install -m 644 $(GREETD_FILES)/nwg-hello-sway.conf /etc/greetd/nwg-hello-sway.conf
 	@sudo install -m 644 $(GREETD_FILES)/nwg-hello.css /etc/nwg-hello/nwg-hello.css
+	@sudo install -m 644 $(GREETD_FILES)/nwg-hello.json /etc/nwg-hello/nwg-hello.json
+	@sudo install -m 644 $(GREETD_FILES)/nwg-hello-template.glade /etc/nwg-hello/nwg-hello-template.glade
+	@sudo install -m 644 $(GREETD_FILES)/en_US /etc/nwg-hello/en_US
 	@sudo install -m 644 $(GRUB_BG_SRC) /etc/nwg-hello/debian_logo4k.png
 	@sudo sed -i 's|^command = .*|command = "/usr/local/bin/greetd-greeter"|' /etc/greetd/config.toml
 	@grep -n '^command' /etc/greetd/config.toml
