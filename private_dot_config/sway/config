@@ -24,6 +24,10 @@ bindsym $mod+Shift+q kill
 
 #wallpaper
 output * bg /home/prinzpiuz/wallpapers/solarSystem4k.png fill
+# The E470 panel (1366x768, 14") reports its subpixel layout as unknown, so
+# apps fell back to grayscale font smoothing. RGB subpixel smoothing is
+# sharper on a low-resolution LCD. External monitors keep auto-detection.
+output eDP-1 subpixel rgb
 
 # Displays: kanshi applies per-setup layouts and scales (replaces xrandr scripts
 # and Xft.dpi). Restarting it re-detects outputs after a cable/HDMI switch.
@@ -266,6 +270,7 @@ exec_always gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 exec_always gsettings set org.gnome.desktop.interface icon-theme 'Papirus'
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 exec_always gsettings set org.gnome.desktop.interface font-name 'DejaVu Sans 10'
+exec_always gsettings set org.gnome.desktop.interface font-antialiasing 'rgba'
 # File dialogs (GTK3 portal chooser and GTK4): folders before files
 exec_always gsettings set org.gtk.Settings.FileChooser sort-directories-first true
 exec_always gsettings set org.gtk.gtk4.Settings.FileChooser sort-directories-first true
