@@ -508,7 +508,7 @@ shell: fish vivid homebrew oh-my-fish fisher fish-plugins
 fonts: nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline
 
 .PHONY: wm
-wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard cliphist xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup
+wm: sway swaybg swayidle swaylock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard cliphist libgdk-pixbuf2.0-bin xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup
 
 .PHONY: audio
 audio: pipewire-audio wireplumber pipewire-bin easyeffects

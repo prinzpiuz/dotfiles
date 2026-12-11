@@ -2,8 +2,9 @@
 # Sway (Wayland) stack. xwayland runs X11-only apps under sway.
 APT += sway swaybg swayidle swaylock xwayland kanshi wdisplays
 APT += fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr
-# Clipboard history (text and images); sway runs `wl-paste --watch cliphist store`
-APT += cliphist
+# Clipboard history (text and images); sway runs `wl-paste --watch cliphist store`.
+# gdk-pixbuf-thumbnailer makes the image thumbnails in sway/clipboard.sh.
+APT += cliphist libgdk-pixbuf2.0-bin
 APT += qtwayland5 qt6-wayland
 APT += dunst upower
 # Networking through nmcli/nmtui (no tray applet), brightness keys, the polkit
