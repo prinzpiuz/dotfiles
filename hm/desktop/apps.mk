@@ -1,5 +1,5 @@
 
-APT += kdenlive swayimg vlc
+APT += swayimg vlc
 APT += ibus python3-levenshtein
 APT += bluez
 # Terminal Bluetooth manager (pair, trust, connect); built against D-Bus

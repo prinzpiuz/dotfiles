@@ -1,7 +1,7 @@
 # dev/cli.mk — CLI tools and utilities
 
 # APT packages
-APT += ripgrep jq fzf htop fish copyq inotify-tools
+APT += ripgrep jq fzf htop fish inotify-tools
 # fish's conf.d/env.fish runs `vivid generate` for LS_COLORS
 APT += vivid
 APT += git git-extras

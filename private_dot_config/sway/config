@@ -246,9 +246,9 @@ mode "move" {
 }
 
 
-# CopyQ's Wayland support is limited (no global window positioning, unreliable
-# clipboard monitoring); running it through XWayland is the usual workaround.
-exec env QT_QPA_PLATFORM=xcb copyq
+# Clipboard history: cliphist saves every clipboard change, text and images
+# (history in ~/.cache/cliphist, 750 entries). Picker: clipboard.sh.
+exec wl-paste --watch cliphist store
 
 # Native Wayland GTK apps take theme settings from GSettings, not from
 # ~/.config/gtk-3.0/settings.ini (XWayland apps still read that file).
@@ -269,6 +269,13 @@ bindsym $super+Shift+n exec dunstctl close-all
 bindsym $super+grave exec dunstctl history-pop
 bindsym $super+period exec dunstctl context
 bindsym $super+m exec dunstctl set-paused toggle
+
+# Clipboard history (cliphist + fuzzel)
+# Plain Insert opens the history; apps no longer receive Insert itself
+# (insert/overwrite toggle). Shift+Insert (paste) is a different key and
+# still reaches apps.
+bindsym Insert exec ~/.config/sway/clipboard.sh
+bindsym $super+Shift+v exec ~/.config/sway/clipboard.sh delete
 
 #audio output selector
 bindsym $mod+a exec /home/prinzpiuz/bin/audio-output-menu.sh

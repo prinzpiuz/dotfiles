@@ -33,7 +33,7 @@ vim.opt.timeoutlen = 150
 --------------------------------------------------------------------------
 -- Brings across: leader (space), relativenumber, cursorline, scrolloff=10,
 -- ignorecase/smartcase, timeoutlen=300, undofile, swapfile=false,
--- breakindent, confirm, and the CopyQ clipboard provider.
+-- breakindent, confirm, and the system clipboard (unnamedplus).
 
 local ok, err = pcall(require, "config.options")
 if not ok then
