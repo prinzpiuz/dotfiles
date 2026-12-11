@@ -102,7 +102,22 @@ write_if_changed "$sec_conf" "$sec_text"
 apt-config dump | grep -A3 '^Unattended-Upgrade::Origins-Pattern' || echo "Unattended-Upgrade::Origins-Pattern not found in apt config" >&2
 systemctl list-timers apt-daily.timer apt-daily-upgrade.timer --no-pager | head -3
 
-# 5. Settings that already have their own hm targets; each can also be run on
+# 5. Personal folders in the home folder, the same layout as the old machine.
+#    projects/hobby and projects/Kodnkin: zsh makes a cd alias for every repo
+#    in them. projects/work: git uses the work identity under
+#    projects/work/Nuventure (~/.gitconfig includeIf). No sudo; mkdir -p leaves
+#    existing folders and their contents unchanged.
+step "personal folders in $HOME"
+for dir in projects/hobby projects/Kodnkin projects/work Documents Media Notes; do
+    if [ -d "$HOME/$dir" ]; then
+        echo "~/$dir: already exists"
+    else
+        mkdir -p "$HOME/$dir"
+        echo "~/$dir: created"
+    fi
+done
+
+# 6. Settings that already have their own hm targets; each can also be run on
 #    its own. They are safe to repeat.
 #    tlp-setup       battery charge thresholds 75-80 % (TLP)
 #    bat-setup       ~/.local/bin/bat -> /usr/bin/batcat

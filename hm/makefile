@@ -502,7 +502,7 @@ languages: build-essential gcc make python3 nodejs npm
 cli: ripgrep jq fzf htop fd fish tree-sitter-cli tldr git git-extras inotify-tools smartmontools gh
 
 .PHONY: python
-python: uv ruff
+python: uv ruff ipython
 
 .PHONY: node
 node: prettier typescript

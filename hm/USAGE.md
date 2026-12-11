@@ -15,7 +15,7 @@ All commands run from `~/hm` (or use `make -C ~/hm <target>` from anywhere).
 | `make desktop` | wm, audio, desktop-apps, fonts, input-method, security, system-tools |
 | `make all` | dev, desktop, backup, finance, dotfiles |
 | `./hm.sh` | fzf picker over individual packages (Tab to multi-select, Enter to install, Esc to quit) |
-| `make post-install` | One-time system settings after a fresh install: locale, user groups, logind lid drop-in, automatic security updates, then `tlp-setup bat-setup grub-background greetd-setup` (`post-install.sh`; run after `make all` and `chezmoi apply`) |
+| `make post-install` | One-time system settings after a fresh install: locale, user groups, logind lid drop-in, automatic security updates, personal folders (`~/projects/{hobby,Kodnkin,work}`, `~/Documents`, `~/Media`, `~/Notes`), then `tlp-setup bat-setup grub-background greetd-setup` (`post-install.sh`; run after `make all` and `chezmoi apply`) |
 | `make update` | `sudo apt-get update` |
 | `make clean` | Clear apt, cargo, uv, npm, and go caches |
 | `make -n <target>` | Dry run: print the commands without running them |
@@ -28,7 +28,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 |-------|---------|
 | `languages` | build-essential gcc make python3 nodejs npm |
 | `cli` | ripgrep jq fzf htop fd fish tree-sitter-cli tldr git git-extras inotify-tools smartmontools gh |
-| `python` | uv ruff |
+| `python` | uv ruff ipython |
 | `node` | prettier typescript |
 | `go-tools` | golang-go goimports ssh-manager |
 | `rust-tools` | rustup stylua eza zoxide yazi |

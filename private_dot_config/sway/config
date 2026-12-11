@@ -63,8 +63,8 @@ bindsym $mod+Shift+Right move right
 # split in vertical orientation
 bindsym $mod+ctrl+v split v
 
-# enter fullscreen mode for the focused container
-bindsym $mod+f fullscreen toggle
+# enter fullscreen mode for the focused container ($mod+f opens yazi, below)
+bindsym $mod+Shift+f fullscreen toggle
 
 # change container layout (stacked, tabbed, toggle split)
 bindsym $mod+s layout stacking
@@ -225,13 +225,17 @@ for_window [window_type="dialog"] floating enable
 for_window [window_role="dialog"] floating enable
 
 
-#python scratchpad setup
-bindsym $mod+p [title="math_python"] scratchpad show; [title="math_python"] move position center
-for_window [title="math_python"] floating enable
-for_window [title="math_python"] resize set 800 300
-for_window [title="math_python"] move scratchpad
-for_window [title="math_python"] border pixel 5
-exec $term --single-instance --title=math_python
+# IPython calculator in the scratchpad: Alt+p shows it over the current
+# window, Alt+p again hides it. scratchpad.sh starts it on first use (not at
+# login) and again after it was closed.
+# Size in percent of the output, so it fits the laptop and the monitor.
+bindsym $mod+p exec ~/.config/sway/scratchpad.sh scratchpad-ipython IPython ipython
+for_window [app_id="scratchpad-ipython"] floating enable, resize set width 55 ppt height 45 ppt, move position center, border pixel 2, move scratchpad, scratchpad show
+
+# yazi file manager in the scratchpad, the same way: Alt+f shows or hides it,
+# q in yazi closes it. Larger than the calculator, for the three columns.
+bindsym $mod+f exec ~/.config/sway/scratchpad.sh scratchpad-yazi Files yazi
+for_window [app_id="scratchpad-yazi"] floating enable, resize set width 75 ppt height 70 ppt, move position center, border pixel 2, move scratchpad, scratchpad show
 
 #to making android emulator floating
 for_window [title="^Android Emulator -"] floating enable
