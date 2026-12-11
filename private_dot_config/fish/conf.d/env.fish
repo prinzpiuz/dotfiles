@@ -46,8 +46,8 @@ set --universal --export EDITOR "code --wait"
 # #general
 
 #ledger
-set --universal --export PAISA_CONFIG "$HOME/prinzpiuz-notes/prinzpiuz-notes/Notes/Finance/paisa/paisa.yaml"
-set --universal --export LEDGER "$HOME/prinzpiuz-notes/prinzpiuz-notes/Notes/Finance/paisa/main.ledger"
+set --universal --export PAISA_CONFIG "$HOME/Notes/Notes/Finance/paisa/paisa.yaml"
+set --universal --export LEDGER "$HOME/Notes/Notes/Finance/paisa/main.ledger"
 
 #fzf
 # Use fd instead of find for speed and to respect .gitignore

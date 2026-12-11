@@ -11,7 +11,8 @@ set $lock swaylock -f -i /home/prinzpiuz/wallpapers/debian_logo4k.png -s fill -c
 # xdg-desktop-portal-wlr (screen sharing) and user services depend on them.
 include /etc/sway/config.d/*
 
-font pango:DejaVu Sans Mono 12
+# Window titles; the bar sets its own (monospace) font.
+font pango:Inter 10
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod normal
@@ -273,7 +274,7 @@ exec wl-paste --watch cliphist store
 exec_always gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 exec_always gsettings set org.gnome.desktop.interface icon-theme 'Papirus'
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-exec_always gsettings set org.gnome.desktop.interface font-name 'DejaVu Sans 10'
+exec_always gsettings set org.gnome.desktop.interface font-name 'Inter 10'
 exec_always gsettings set org.gnome.desktop.interface font-antialiasing 'rgba'
 # File dialogs (GTK3 portal chooser and GTK4): folders before files
 exec_always gsettings set org.gtk.Settings.FileChooser sort-directories-first true

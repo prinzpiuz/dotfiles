@@ -3,3 +3,5 @@
 APT += tlp fastfetch bat
 # Automatic security updates; configured by post-install.sh (security only)
 APT += unattended-upgrades
+# Copying data between machines (migration: see the wiki)
+APT += rsync
