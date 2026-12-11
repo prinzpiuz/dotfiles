@@ -3,7 +3,9 @@ set $mod Mod1
 set $super Mod4
 
 set $term /home/prinzpiuz/.local/kitty.app/bin/kitty
-set $lock swaylock -f -c 000000
+# Lock screen: the Debian wallpaper scaled to fill every output, external
+# monitors included (-s fill); black is shown while the image loads.
+set $lock swaylock -f -i /home/prinzpiuz/wallpapers/debian_logo4k.png -s fill -c 000000
 
 # Debian ships snippets here that export WAYLAND_DISPLAY etc. to systemd/dbus;
 # xdg-desktop-portal-wlr (screen sharing) and user services depend on them.
@@ -158,10 +160,14 @@ default_floating_border pixel 0
 # Manual lock
 bindsym $mod+9 exec $lock
 
-# Lock after 5 min idle (as xautolock did), screen off after 10, lock before sleep
+# Idle: 5 min FlipClock screensaver (any input closes it), 10 min lock,
+# 15 min screen off. FlipClock does not quit on input on Linux, so resume
+# kills it. No idle suspend: restic backups run in the background.
+# before-sleep only applies to a manual suspend.
 exec swayidle -w \
-        timeout 300 '$lock' \
-        timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+        timeout 300 'SDL_VIDEODRIVER=wayland flipclock' resume 'pkill -x flipclock' \
+        timeout 600 'pkill -x flipclock; $lock' \
+        timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
         before-sleep '$lock'
 
 set $mode_system System (l) lock, (e) logout, (s) suspend, (h) hibernate, (r) reboot, (Shift+s) shutdown

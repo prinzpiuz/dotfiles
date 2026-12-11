@@ -44,3 +44,21 @@ i3status-rs: libclang-dev libssl-dev libdbus-1-dev libpulse-dev libsensors-dev
 		&& cp -r "$$src"/files/* $(HOME)/.local/share/i3status-rust/ \
 		|| { echo "i3status-rs $(I3RS_VERSION) source not found in ~/.cargo/registry/src"; exit 1; }
 	@ls $(HOME)/.local/share/i3status-rust/icons/awesome6.toml
+
+# FlipClock screensaver (https://github.com/AlynxZhou/flipclock), started by
+# swayidle; not in Debian, so it is built from a pinned tag with meson. On
+# Linux it does not quit on input itself; swayidle's resume runs pkill.
+# The build folder is left in /tmp. Look: ~/.config/flipclock.conf (chezmoi).
+FLIPCLOCK_VERSION := v2.10.0
+APT += libsdl2-dev libsdl2-ttf-dev meson ninja-build
+.PHONY: flipclock
+flipclock: libsdl2-dev libsdl2-ttf-dev meson ninja-build
+	@echo "installing/upgrading $@ $(FLIPCLOCK_VERSION)..."
+	@dir=$$(mktemp -d) \
+		&& git clone -q --depth 1 --branch $(FLIPCLOCK_VERSION) https://github.com/AlynxZhou/flipclock.git "$$dir/flipclock" \
+		&& cd "$$dir/flipclock" \
+		&& meson setup build --prefix=/usr/local --buildtype=release --wrap-mode=nofallback \
+		&& meson compile -C build \
+		&& sudo meson install -C build \
+		|| { echo "flipclock $(FLIPCLOCK_VERSION) build failed (sources in $$dir)"; exit 1; }
+	@/usr/local/bin/flipclock -v
