@@ -211,11 +211,14 @@ assign [class="Slack"] $ws4
 bindsym $mod+Shift+p exec sh -c 'mkdir -p /tmp/ScreenShots && grim -g "$(slurp)" "/tmp/ScreenShots/$(date "+%A_%T" | tr -s ":" "_").png"'
 
 
-#to resize save dailogbox in firefox and other browsers
-for_window [title="Save As"] resize set 800 300
-for_window [title="Save As"] move position center
-for_window [title="Save Image"] resize set 800 300
-for_window [title="Save Image"] move position center
+# File and other dialogs float in the centre at 900x600 instead of tiling.
+# The portal file chooser (Chrome, Firefox, Electron and Flatpak apps) opens
+# without a parent window, so sway tiles it unless told otherwise.
+# window_type and window_role match X11 apps under XWayland only.
+for_window [app_id="xdg-desktop-portal-gtk"] floating enable, resize set 900 600, move position center
+for_window [title="^(Save As|Save Image|Save File|Open File|Open Files|Select File)"] floating enable, resize set 900 600, move position center
+for_window [window_type="dialog"] floating enable
+for_window [window_role="dialog"] floating enable
 
 
 #python scratchpad setup
@@ -262,6 +265,10 @@ exec wl-paste --watch cliphist store
 exec_always gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 exec_always gsettings set org.gnome.desktop.interface icon-theme 'Papirus'
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+exec_always gsettings set org.gnome.desktop.interface font-name 'DejaVu Sans 10'
+# File dialogs (GTK3 portal chooser and GTK4): folders before files
+exec_always gsettings set org.gtk.Settings.FileChooser sort-directories-first true
+exec_always gsettings set org.gtk.gtk4.Settings.FileChooser sort-directories-first true
 
 # polkit agent: shows the password prompt when an app asks for root (e.g. gparted)
 # soteria needs WAYLAND_DISPLAY etc. in the D-Bus activation environment;

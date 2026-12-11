@@ -6,6 +6,9 @@ APT += fuzzel grim slurp wl-clipboard xdg-desktop-portal-wlr
 # gdk-pixbuf-thumbnailer makes the image thumbnails in sway/clipboard.sh.
 APT += cliphist libgdk-pixbuf2.0-bin
 APT += qtwayland5 qt6-wayland
+# Dark palette, fonts and GTK file dialogs for Qt5 apps (VLC); config in
+# ~/.config/qt5ct, enabled by QT_QPA_PLATFORMTHEME=qt5ct in ~/.profile
+APT += qt5ct
 APT += dunst upower
 # Networking through nmcli/nmtui (no tray applet), brightness keys, the polkit
 # password prompt (started from the sway config), secret storage and GTK file

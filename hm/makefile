@@ -330,10 +330,22 @@ obsidian:
 	@echo "installing/upgrading $@..."
 	@echo "Download the .deb from https://obsidian.md/ and install with: sudo dpkg -i <file>.deb"
 
+# adw-gtk3: the libadwaita look for GTK3 apps and GTK3 file dialogs (the
+# portal file chooser). Not in Debian 13; the release tarball is pinned with
+# its SHA-256 and unpacked to ~/.local/share/themes (adw-gtk3, adw-gtk3-dark).
+# Colours are overridden in ~/.config/gtk-3.0/gtk.css (chezmoi).
+ADW_GTK3_VERSION := v6.5
+ADW_GTK3_SHA256  := a81780fadfc432be0fc3d89c4ebb41aa28e4f032d42c36f9789c57dd10cfa41c
 .PHONY: adw-gtk3
 adw-gtk3:
-	@echo "installing/upgrading $@..."
-	@echo "Download a release from https://github.com/lassekongo83/adw-gtk3 and extract to ~/.themes"
+	@echo "installing/upgrading $@ $(ADW_GTK3_VERSION)..."
+	@mkdir -p $(HOME)/.local/share/themes
+	@out=$$(mktemp) \
+		&& curl -fsSL -o $$out https://github.com/lassekongo83/adw-gtk3/releases/download/$(ADW_GTK3_VERSION)/adw-gtk3$(ADW_GTK3_VERSION).tar.xz \
+		&& echo "$(ADW_GTK3_SHA256)  $$out" | sha256sum -c --quiet \
+		&& tar -xJf $$out -C $(HOME)/.local/share/themes \
+		|| { echo "adw-gtk3 $(ADW_GTK3_VERSION): download or checksum failed ($$out)"; exit 1; }
+	@ls -d $(HOME)/.local/share/themes/adw-gtk3-dark
 
 .PHONY: ibus-uniemoji
 ibus-uniemoji:
@@ -508,7 +520,7 @@ shell: fish vivid homebrew oh-my-fish fisher fish-plugins
 fonts: nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline
 
 .PHONY: wm
-wm: sway swaybg swayidle swaylock flipclock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard cliphist libgdk-pixbuf2.0-bin xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup
+wm: sway swaybg swayidle swaylock flipclock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard cliphist libgdk-pixbuf2.0-bin xdg-desktop-portal-wlr qtwayland5 qt6-wayland qt5ct libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup
 
 .PHONY: audio
 audio: pipewire-audio wireplumber pipewire-bin easyeffects
@@ -537,7 +549,7 @@ editors: neovim vscode
 vpn: wireguard-tools tailscale
 
 .PHONY: system-tools
-system-tools: tlp-setup fastfetch bat-setup grub-background docker
+system-tools: tlp-setup fastfetch bat-setup grub-background docker unattended-upgrades
 
 .PHONY: input-method
 input-method: ibus ibus-uniemoji python3-levenshtein varnam
@@ -589,7 +601,7 @@ help:
 	@echo "  make fonts         Install fonts"
 	@echo "  make wm            Install window manager stack"
 	@echo "  make audio         Install PipeWire audio stack and Easy Effects"
-	@echo "  make system-tools  Install TLP (battery care), fastfetch, bat, GRUB background, Docker"
+	@echo "  make system-tools  Install TLP (battery care), fastfetch, bat, GRUB background, Docker, unattended-upgrades"
 	@echo "  make editors       Install Neovim and VS Code"
 	@echo "  make backup        Install backup tools"
 	@echo "  make security      Install security tools"

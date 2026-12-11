@@ -15,7 +15,7 @@ All commands run from `~/hm` (or use `make -C ~/hm <target>` from anywhere).
 | `make desktop` | wm, audio, desktop-apps, fonts, input-method, security, system-tools |
 | `make all` | dev, desktop, backup, finance, dotfiles |
 | `./hm.sh` | fzf picker over individual packages (Tab to multi-select, Enter to install, Esc to quit) |
-| `make post-install` | One-time system settings after a fresh install: locale, user groups, logind lid drop-in, then `tlp-setup bat-setup grub-background greetd-setup` (`post-install.sh`; run after `make all` and `chezmoi apply`) |
+| `make post-install` | One-time system settings after a fresh install: locale, user groups, logind lid drop-in, automatic security updates, then `tlp-setup bat-setup grub-background greetd-setup` (`post-install.sh`; run after `make all` and `chezmoi apply`) |
 | `make update` | `sudo apt-get update` |
 | `make clean` | Clear apt, cargo, uv, npm, and go caches |
 | `make -n <target>` | Dry run: print the commands without running them |
@@ -35,7 +35,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `shell` | fish vivid homebrew oh-my-fish fisher fish-plugins |
 | `editors` | neovim vscode |
 | `fonts` | nerd-fonts font-awesome-6 fonts-jetbrains-mono fonts-firacode fonts-noto-color-emoji fonts-powerline |
-| `wm` | sway swaybg swayidle swaylock flipclock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard cliphist libgdk-pixbuf2.0-bin xdg-desktop-portal-wlr qtwayland5 qt6-wayland libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup |
+| `wm` | sway swaybg swayidle swaylock flipclock xwayland kanshi wdisplays fuzzel grim slurp wl-clipboard cliphist libgdk-pixbuf2.0-bin xdg-desktop-portal-wlr qtwayland5 qt6-wayland qt5ct libclang-dev i3status-rs dunst upower network-manager brightnessctl gnome-keyring libpam-gnome-keyring xdg-desktop-portal-gtk soteria papirus-icon-theme libglib2.0-bin adw-gtk3 greetd-setup |
 | `audio` | pipewire-audio wireplumber pipewire-bin easyeffects (then checks the PipeWire user services are active) |
 | `desktop-apps` | kitty gogh firefox google-chrome obsidian swayimg vlc bluez bluetui |
 | `security` | tailscale bitwarden-cli |
@@ -43,7 +43,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `finance` | ledger hledger paisa |
 | `vpn` | wireguard-tools tailscale |
 | `input-method` | ibus ibus-uniemoji python3-levenshtein varnam |
-| `system-tools` | tlp-setup fastfetch bat-setup grub-background docker |
+| `system-tools` | tlp-setup fastfetch bat-setup grub-background docker unattended-upgrades |
 
 `make dotfiles` installs chezmoi and runs `chezmoi init --apply --ssh --branch linux/debian13 prinzpiuz`. `--ssh` clones over SSH, so chezmoi's auto-push works; your SSH key must be in place first.
 
@@ -117,6 +117,6 @@ hm/
 
 ## Other notes
 
-- Manual targets only print where to get the tool; nothing is installed: obsidian, adw-gtk3, ibus-uniemoji, varnam, gogh, paisa.
+- Manual targets only print where to get the tool; nothing is installed: obsidian, ibus-uniemoji, varnam, gogh, paisa.
 - `make neovim` replaces `/opt/nvim-linux-x86_64` and symlinks `/usr/local/bin/nvim`.
 - The whole `~/hm` directory is managed by chezmoi. Edit files through `chezmoi edit`, or run `chezmoi re-add` after editing in place; that commits and pushes to GitHub.

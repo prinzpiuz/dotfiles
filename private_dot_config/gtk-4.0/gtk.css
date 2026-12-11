@@ -1,0 +1,33 @@
+/* Colour overrides for GTK4 and libadwaita apps.
+ * Same palette as dunst and fuzzel: near-black surfaces, #0088cc accent
+ * (the sway focused-workspace colour). GTK4 and libadwaita apps read this file;
+ * ~/.config/gtk-3.0/gtk.css has the same block for GTK3 apps.
+ * Remove a line to get the theme's own colour back. */
+
+@define-color accent_bg_color #0088cc;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #33aaee;
+
+@define-color window_bg_color #111111;
+@define-color window_fg_color #e6e6e6;
+@define-color view_bg_color #0d0d0d;
+@define-color view_fg_color #e6e6e6;
+
+@define-color headerbar_bg_color #161616;
+@define-color headerbar_fg_color #e6e6e6;
+@define-color headerbar_backdrop_color #111111;
+@define-color headerbar_border_color #2a2a2a;
+
+@define-color sidebar_bg_color #161616;
+@define-color sidebar_fg_color #e6e6e6;
+@define-color sidebar_backdrop_color #111111;
+
+@define-color card_bg_color #1a1a1a;
+@define-color card_fg_color #e6e6e6;
+@define-color popover_bg_color #1a1a1a;
+@define-color popover_fg_color #e6e6e6;
+@define-color dialog_bg_color #161616;
+@define-color dialog_fg_color #e6e6e6;
+
+@define-color destructive_bg_color #e05561;
+@define-color error_color #e05561;

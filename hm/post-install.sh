@@ -18,6 +18,17 @@ LOCALE="en_IN.UTF-8"
 
 step() { printf '\n==> %s\n' "$*"; }
 
+# Write a root-owned file only when its content differs.
+write_if_changed() {
+    local file=$1 text=$2
+    if [ "$(cat "$file" 2>/dev/null)" = "$text" ]; then
+        echo "$file: already set"
+    else
+        printf '%s\n' "$text" | sudo tee "$file" > /dev/null
+        echo "$file: written"
+    fi
+}
+
 # 1. Locale: set LANG to the UTF-8 variant in /etc/default/locale.
 step "locale: LANG=$LOCALE"
 # locale -a lists UTF-8 locales as "en_IN.utf8".
@@ -60,16 +71,38 @@ lid_text='[Login]
 HandleLidSwitch=ignore
 HandleLidSwitchExternalPower=ignore
 HandleLidSwitchDocked=ignore'
-if [ "$(cat "$lid_conf" 2>/dev/null)" = "$lid_text" ]; then
-    echo "already set"
-else
-    sudo install -d /etc/systemd/logind.conf.d
-    printf '%s\n' "$lid_text" | sudo tee "$lid_conf" > /dev/null
-    echo "written $lid_conf; reboot to apply"
-fi
+[ -d /etc/systemd/logind.conf.d ] || sudo install -d /etc/systemd/logind.conf.d
+write_if_changed "$lid_conf" "$lid_text"
 systemd-analyze cat-config systemd/logind.conf | grep '^HandleLid'
 
-# 4. Settings that already have their own hm targets; each can also be run on
+# 4. Automatic security updates (unattended-upgrades, from `make system-tools`).
+#    20auto-upgrades turns on the daily apt timers: refresh package lists and
+#    run unattended-upgrade. Debian's own 50unattended-upgrades also allows
+#    regular stable point-release updates ("label=Debian"); the 52 file clears
+#    that list (apt.conf `#clear`) and allows only Debian-Security. No automatic
+#    reboot (the default); restic backups may be running.
+#    Logs: /var/log/unattended-upgrades/. Test: sudo unattended-upgrade --dry-run --debug
+step "unattended-upgrades: security updates only"
+if ! dpkg-query -W -f='${Status}' unattended-upgrades 2>/dev/null | grep -q "install ok installed"; then
+    echo "unattended-upgrades is not installed; run 'make system-tools' (or 'make unattended-upgrades') first" >&2
+    exit 1
+fi
+auto_conf=/etc/apt/apt.conf.d/20auto-upgrades
+auto_text='APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";'
+sec_conf=/etc/apt/apt.conf.d/52unattended-upgrades-security-only
+sec_text='// Written by hm post-install.sh: security updates only.
+#clear Unattended-Upgrade::Origins-Pattern;
+Unattended-Upgrade::Origins-Pattern {
+        "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+        "origin=Debian,codename=${distro_codename},label=Debian-Security";
+};'
+write_if_changed "$auto_conf" "$auto_text"
+write_if_changed "$sec_conf" "$sec_text"
+apt-config dump | grep -A3 '^Unattended-Upgrade::Origins-Pattern' || echo "Unattended-Upgrade::Origins-Pattern not found in apt config" >&2
+systemctl list-timers apt-daily.timer apt-daily-upgrade.timer --no-pager | head -3
+
+# 5. Settings that already have their own hm targets; each can also be run on
 #    its own. They are safe to repeat.
 #    tlp-setup       battery charge thresholds 75-80 % (TLP)
 #    bat-setup       ~/.local/bin/bat -> /usr/bin/batcat
