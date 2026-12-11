@@ -28,7 +28,8 @@ output * bg /home/prinzpiuz/wallpapers/solarSystem4k.png fill
 set $kanshi_restart sh -c 'pkill -x kanshi; exec kanshi'
 exec_always $kanshi_restart
 
-bindsym $mod+d exec fuzzel --icon-theme=Papirus --font="DejaVu Sans:size=10"
+# Look and options: ~/.config/fuzzel/fuzzel.ini
+bindsym $mod+d exec fuzzel
 
 
 # change focus
