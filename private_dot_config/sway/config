@@ -105,9 +105,10 @@ bindsym $mod+Ctrl+6 move container to workspace $ws6
 bindsym $mod+Ctrl+7 move container to workspace $ws7
 bindsym $mod+Ctrl+8 move container to workspace $ws8
 
-# reload the configuration file (sway has no in-place restart; reload covers it)
-bindsym $mod+Shift+c reload
-bindsym $mod+Shift+r reload
+# reload the configuration file (sway has no in-place restart; reload covers it).
+# reload.sh checks the config first and shows a notification either way.
+bindsym $mod+Shift+c exec ~/.config/sway/reload.sh
+bindsym $mod+Shift+r exec ~/.config/sway/reload.sh
 bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
 # resize window (you can also use the mouse for that)
@@ -259,6 +260,14 @@ exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 # soteria needs WAYLAND_DISPLAY etc. in the D-Bus activation environment;
 # /etc/sway/config.d/50-systemd-user.conf (included above) exports them.
 exec /home/prinzpiuz/.cargo/bin/soteria
+
+# Notifications (dunst). On $super, which has no other bindings here.
+# Not $super+p: ThinkPads send Super+P from the display-switch key.
+bindsym $super+n exec dunstctl close
+bindsym $super+Shift+n exec dunstctl close-all
+bindsym $super+grave exec dunstctl history-pop
+bindsym $super+period exec dunstctl context
+bindsym $super+m exec dunstctl set-paused toggle
 
 #audio output selector
 bindsym $mod+a exec /home/prinzpiuz/bin/audio-output-menu.sh
