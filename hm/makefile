@@ -566,6 +566,10 @@ clean:
 	@npm cache clean --force 2>/dev/null || true
 	@go clean -cache 2>/dev/null || true
 
+.PHONY: post-install
+post-install:
+	@bash $(CURDIR)/post-install.sh
+
 .PHONY: update
 update:
 	@echo "updating package lists..."
@@ -591,6 +595,7 @@ help:
 	@echo "  make security      Install security tools"
 	@echo "  make dotfiles      Initialize dotfiles with chezmoi"
 	@echo "  make clean         Clean all package manager caches"
+	@echo "  make post-install  One-time system settings after a fresh install (post-install.sh)"
 	@echo "  make update        Update apt package lists"
 	@echo "  make <package>     Install a single package"
 	@echo "  ./hm.sh            Interactive fuzzy installer"

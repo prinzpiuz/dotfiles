@@ -10,6 +10,7 @@ Inspired by [Home Maker](https://thottingal.in/blog/2026/03/29/home-maker/).
 hm/
 ├── Makefile          # Main file — generators, custom installs, groups
 ├── hm.sh             # Interactive fuzzy installer (uses fzf)
+├── post-install.sh   # One-time system settings after a fresh install (make post-install)
 ├── dev/
 │   ├── cli.mk        # CLI tools (ripgrep, fzf, eza, etc.)
 │   ├── python.mk     # Python tools (ruff via uv)

@@ -15,6 +15,7 @@ All commands run from `~/hm` (or use `make -C ~/hm <target>` from anywhere).
 | `make desktop` | wm, audio, desktop-apps, fonts, input-method, security, system-tools |
 | `make all` | dev, desktop, backup, finance, dotfiles |
 | `./hm.sh` | fzf picker over individual packages (Tab to multi-select, Enter to install, Esc to quit) |
+| `make post-install` | One-time system settings after a fresh install: locale, user groups, logind lid drop-in, then `tlp-setup bat-setup grub-background greetd-setup` (`post-install.sh`; run after `make all` and `chezmoi apply`) |
 | `make update` | `sudo apt-get update` |
 | `make clean` | Clear apt, cargo, uv, npm, and go caches |
 | `make -n <target>` | Dry run: print the commands without running them |
@@ -52,6 +53,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 hm/
   makefile        generators, custom install targets, groups, help
   hm.sh           fzf picker
+  post-install.sh one-time system settings (make post-install)
   dev/            cli.mk python.mk node.mk go.mk rust.mk languages.mk
   desktop/        apps.mk wm.mk audio.mk fonts.mk system.mk
   greetd/         login screen files installed by greetd-setup (launcher, sway config, nwg-hello CSS, settings, layout, text)

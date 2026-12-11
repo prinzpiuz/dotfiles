@@ -29,6 +29,7 @@ input-method
 system-tools
 clean
 update
+post-install
 help
 dotfiles
 EOF
