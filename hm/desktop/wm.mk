@@ -51,6 +51,13 @@ i3status-rs: libclang-dev libssl-dev libdbus-1-dev libpulse-dev libsensors-dev
 # FlipClock screensaver (https://github.com/AlynxZhou/flipclock), started by
 # swayidle; not in Debian, so it is built from a pinned tag with meson. On
 # Linux it does not quit on input itself; swayidle's resume runs pkill.
+# Patch: on Linux FlipClock always calls SDL_DisableScreenSaver(), which on
+# Wayland creates an idle inhibitor. sway then reports activity as soon as the
+# clock starts, so swayidle runs `resume` at once (no lock on real input) and
+# stops counting idle time (no later timeouts). The sed removes that one call
+# (srcs/flipclock.c, the unconditional Linux one) and fails if it no longer
+# matches; sway starts it with SDL_VIDEO_ALLOW_SCREENSAVER=1 so SDL does not
+# add the inhibitor itself.
 # The build folder is left in /tmp. Look: ~/.config/flipclock.conf (chezmoi).
 FLIPCLOCK_VERSION := v2.10.0
 APT += libsdl2-dev libsdl2-ttf-dev meson ninja-build
@@ -60,6 +67,8 @@ flipclock: libsdl2-dev libsdl2-ttf-dev meson ninja-build
 	@dir=$$(mktemp -d) \
 		&& git clone -q --depth 1 --branch $(FLIPCLOCK_VERSION) https://github.com/AlynxZhou/flipclock.git "$$dir/flipclock" \
 		&& cd "$$dir/flipclock" \
+		&& sed -i 's|^\tSDL_DisableScreenSaver();$$|\t// hm: removed, so swayidle keeps counting idle time|' srcs/flipclock.c \
+		&& grep -q 'hm: removed' srcs/flipclock.c \
 		&& meson setup build --prefix=/usr/local --buildtype=release --wrap-mode=nofallback \
 		&& meson compile -C build \
 		&& sudo meson install -C build \
