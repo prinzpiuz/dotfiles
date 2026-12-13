@@ -164,6 +164,8 @@ default_floating_border pixel 0
 
 # Manual lock
 bindsym $mod+9 exec $lock
+# Screensaver now: FlipClock, then the lock screen on the first input
+bindsym $mod+Shift+9 exec ~/.config/sway/screensaver.sh
 
 # Idle: after 15 min FlipClock full screen; the first key press or mouse
 # movement closes it and shows the lock screen (a locked session shows only
@@ -172,10 +174,13 @@ bindsym $mod+9 exec $lock
 # FlipClock is the hm build without its idle inhibitor (hm desktop/wm.mk);
 # SDL_VIDEO_ALLOW_SCREENSAVER=1 stops SDL adding one. With an inhibitor,
 # swayidle would run `resume` as soon as the clock starts.
+# FlipClock runs in the background (&): -w makes swayidle wait for each
+# command to finish, and while it waits it ignores input, so resume (close
+# the clock and lock) would only run after Esc closed the clock.
 # No idle suspend: restic backups run in the background.
 # before-sleep only applies to a manual suspend.
 exec swayidle -w \
-        timeout 900 'SDL_VIDEODRIVER=wayland SDL_VIDEO_ALLOW_SCREENSAVER=1 flipclock' resume 'pkill -x flipclock; $lock' \
+        timeout 900 'SDL_VIDEODRIVER=wayland SDL_VIDEO_ALLOW_SCREENSAVER=1 flipclock &' resume 'pkill -x flipclock; $lock' \
         timeout 1800 'swaymsg "output * power off"; $lock' resume 'swaymsg "output * power on"' \
         before-sleep '$lock'
 
