@@ -58,6 +58,12 @@ i3status-rs: libclang-dev libssl-dev libdbus-1-dev libpulse-dev libsensors-dev
 # (srcs/flipclock.c, the unconditional Linux one) and fails if it no longer
 # matches; sway starts it with SDL_VIDEO_ALLOW_SCREENSAVER=1 so SDL does not
 # add the inhibitor itself.
+# Patch 2: with SDL_WINDOW_ALLOW_HIGHDPI the renderer draws in pixels, but
+# FlipClock lays out the clock with SDL_GetWindowSize() (logical size). On a
+# scaled output (4K at sway scale 1.5) the clock lands in the top-left two
+# thirds of the screen. Without the flag SDL draws at the logical size and
+# sway upscales, so the clock is centred (slightly soft). The sed replaces the
+# flag with 0 in srcs/clock.c and fails if the flag is missing or remains.
 # The build folder is left in /tmp. Look: ~/.config/flipclock.conf (chezmoi).
 FLIPCLOCK_VERSION := v2.10.0
 APT += libsdl2-dev libsdl2-ttf-dev meson ninja-build
@@ -69,6 +75,9 @@ flipclock: libsdl2-dev libsdl2-ttf-dev meson ninja-build
 		&& cd "$$dir/flipclock" \
 		&& sed -i 's|^\tSDL_DisableScreenSaver();$$|\t// hm: removed, so swayidle keeps counting idle time|' srcs/flipclock.c \
 		&& grep -q 'hm: removed' srcs/flipclock.c \
+		&& grep -q 'SDL_WINDOW_ALLOW_HIGHDPI' srcs/clock.c \
+		&& sed -i 's|SDL_WINDOW_ALLOW_HIGHDPI|0|' srcs/clock.c \
+		&& ! grep -q 'SDL_WINDOW_ALLOW_HIGHDPI' srcs/clock.c \
 		&& meson setup build --prefix=/usr/local --buildtype=release --wrap-mode=nofallback \
 		&& meson compile -C build \
 		&& sudo meson install -C build \
