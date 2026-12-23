@@ -411,10 +411,15 @@ ssh-manager:
 	@echo "installing/upgrading $@..."
 	@$(GO_INSTALL) github.com/omegion/ssh-manager@latest
 
+# Installed to /usr/local/bin because the backups run as root (systemd
+# units), and root's PATH does not include ~/.local/bin. Without -b the
+# installer writes ./bin in the current folder. It checks the release
+# checksum itself.
 .PHONY: resticprofile
 resticprofile:
 	@echo "installing/upgrading $@..."
-	@curl -sfL https://raw.githubusercontent.com/creativeprojects/resticprofile/master/install.sh | sh
+	@curl -sfL https://raw.githubusercontent.com/creativeprojects/resticprofile/master/install.sh | sudo sh -s -- -b /usr/local/bin
+	@/usr/local/bin/resticprofile version
 
 # Battery care for the ThinkPad: stop charging at 80% and resume below 75%,
 # which suits a laptop that mostly runs on AC with the lid closed. TLP's
