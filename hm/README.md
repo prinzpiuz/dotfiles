@@ -11,6 +11,7 @@ hm/
 ├── Makefile          # Main file — generators, custom installs, groups
 ├── hm.sh             # Interactive fuzzy installer (uses fzf)
 ├── post-install.sh   # One-time system settings after a fresh install (make post-install)
+├── restic-druv-ssh.sh # Root SSH key for the backups to druv (make restic-druv-ssh)
 ├── dev/
 │   ├── cli.mk        # CLI tools (ripgrep, fzf, eza, etc.)
 │   ├── python.mk     # Python tools (ruff via uv)
