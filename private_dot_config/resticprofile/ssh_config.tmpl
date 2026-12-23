@@ -1,0 +1,11 @@
+# SSH settings for the restic repositories on druv. restic uses this file
+# through its sftp.command option (profiles.conf), so root's ~/.ssh/config is
+# not needed. The backups run as root, with root's key and known_hosts.
+Host druv
+	User druv
+	# Chooses the LAN or Tailscale address from druv.env.
+	ProxyCommand {{ .chezmoi.homeDir }}/.config/resticprofile/druv-connect.sh
+	# One known_hosts entry for both addresses.
+	HostKeyAlias druv
+	IdentityFile /root/.ssh/restic_druv
+	IdentitiesOnly yes

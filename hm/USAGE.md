@@ -39,7 +39,7 @@ Re-running a target upgrades the tool where the package manager supports it (apt
 | `audio` | pipewire-audio wireplumber pipewire-bin easyeffects (then checks the PipeWire user services are active) |
 | `desktop-apps` | kitty gogh firefox google-chrome obsidian swayimg vlc bluez bluetui |
 | `security` | tailscale bitwarden-cli |
-| `backup` | restic resticprofile |
+| `backup` | restic resticprofile socat |
 | `finance` | ledger hledger paisa |
 | `vpn` | wireguard-tools tailscale |
 | `input-method` | ibus ibus-uniemoji python3-levenshtein varnam |

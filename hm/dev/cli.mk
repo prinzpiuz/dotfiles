@@ -6,6 +6,8 @@ APT += ripgrep jq fzf htop fish inotify-tools
 APT += vivid
 APT += git git-extras
 APT += restic ledger hledger
+# socat: ~/.config/resticprofile/druv-connect.sh relays the SSH connection to druv
+APT += socat
 APT += sshfs
 APT += smartmontools
 

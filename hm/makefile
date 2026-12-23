@@ -537,7 +537,7 @@ desktop-apps: kitty gogh firefox google-chrome obsidian swayimg vlc bluez bluetu
 security: tailscale bitwarden-cli
 
 .PHONY: backup
-backup: restic resticprofile
+backup: restic resticprofile socat
 
 .PHONY: finance
 finance: ledger hledger paisa
