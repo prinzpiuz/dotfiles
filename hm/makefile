@@ -591,6 +591,10 @@ post-install:
 restic-druv-ssh:
 	@bash $(CURDIR)/restic-druv-ssh.sh
 
+.PHONY: restic-druv-init
+restic-druv-init:
+	@bash $(CURDIR)/restic-druv-init.sh
+
 .PHONY: update
 update:
 	@echo "updating package lists..."
@@ -618,6 +622,7 @@ help:
 	@echo "  make clean         Clean all package manager caches"
 	@echo "  make post-install  One-time system settings after a fresh install (post-install.sh)"
 	@echo "  make restic-druv-ssh  Root SSH key for the backups to druv (restic-druv-ssh.sh)"
+	@echo "  make restic-druv-init Create this laptop's restic repository on druv (restic-druv-init.sh)"
 	@echo "  make update        Update apt package lists"
 	@echo "  make <package>     Install a single package"
 	@echo "  ./hm.sh            Interactive fuzzy installer"

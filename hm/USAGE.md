@@ -17,6 +17,7 @@ All commands run from `~/hm` (or use `make -C ~/hm <target>` from anywhere).
 | `./hm.sh` | fzf picker over individual packages (Tab to multi-select, Enter to install, Esc to quit) |
 | `make post-install` | One-time system settings after a fresh install: locale, user groups, logind lid drop-in, automatic security updates, personal folders (`~/projects/{hobby,Kodnkin,work}`, `~/Documents`, `~/Media`, `~/Notes`), then `tlp-setup bat-setup grub-background greetd-setup` (`post-install.sh`; run after `make all` and `chezmoi apply`) |
 | `make restic-druv-ssh` | Root SSH key `/root/.ssh/restic_druv` for the backups to druv, allowed only to run SFTP on druv; copies druv's host key from your `~/.ssh/known_hosts` to root's; tests with an SFTP listing (`restic-druv-ssh.sh`; run after `chezmoi apply`, needs your own SSH login to druv) |
+| `make restic-druv-init` | Creates the root-only password file `/etc/resticprofile/druv-E470.password` and the restic repository `sftp:druv:/mnt/system_backup/E470` (format version 2); prints its config and snapshots. Save the password in Bitwarden afterwards (`restic-druv-init.sh`; run after `make restic-druv-ssh`) |
 | `make update` | `sudo apt-get update` |
 | `make clean` | Clear apt, cargo, uv, npm, and go caches |
 | `make -n <target>` | Dry run: print the commands without running them |
@@ -56,6 +57,7 @@ hm/
   hm.sh           fzf picker
   post-install.sh one-time system settings (make post-install)
   restic-druv-ssh.sh root SSH key for the backups to druv (make restic-druv-ssh)
+  restic-druv-init.sh restic repository on druv (make restic-druv-init)
   dev/            cli.mk python.mk node.mk go.mk rust.mk languages.mk
   desktop/        apps.mk wm.mk audio.mk fonts.mk system.mk
   greetd/         login screen files installed by greetd-setup (launcher, sway config, nwg-hello CSS, settings, layout, text)
