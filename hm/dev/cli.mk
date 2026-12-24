@@ -8,6 +8,8 @@ APT += git git-extras
 APT += restic ledger hledger
 # socat: ~/.config/resticprofile/druv-connect.sh relays the SSH connection to druv
 APT += socat
+# notify-send: ~/.config/resticprofile/notify-fail.sh shows failed backups
+APT += libnotify-bin
 APT += sshfs
 APT += smartmontools
 

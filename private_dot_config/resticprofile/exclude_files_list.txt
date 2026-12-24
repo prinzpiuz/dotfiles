@@ -1,4 +1,3 @@
-/boot
 /dev/*
 /tmp/*
 /sys/*
@@ -8,7 +7,6 @@
 /run/*
 /media/*
 /lost+found/*
-/etc/fstab
 /etc/mtab
 /etc/mdadm.conf
 /etc/sysconfig/network*
@@ -22,3 +20,7 @@
 /etc/mdadm.conf
 /home/prinzpiuz/.config/google-chrome
 /home/prinzpiuz/VirtualBox VMs
+node_modules
+.venv
+__pycache__
+target

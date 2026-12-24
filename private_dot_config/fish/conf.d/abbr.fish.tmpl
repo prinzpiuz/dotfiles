@@ -67,20 +67,17 @@ abbr ledger_summary 'paisa serve --config $PAISA_CONFIG'
 #python
 abbr Ipython3 'python3 -m IPython'
 
-#restic
-set RESTIC_BASE_COMMAND "restic --verbose --repo sftp:druv@192.168.2.154:/mnt/system_backup/Workstation --password-file ~/.config/resticprofile/password.txt"
-set DELETE_UNWANTED_FILES sudo "rm -rf /tmp/resticprofile-profile-src.lock && rm -rf /home/prinzpiuz/.config/resticprofile/log/*"
-set RESTICPROFILE_BASE_COMMAND "sudo resticprofile --config /home/prinzpiuz/.config/resticprofile/profiles.conf --name 'default'"
-alias restic_repo_unlock="$RESTIC_BASE_COMMAND unlock"
-alias restic_repo_ls="$RESTIC_BASE_COMMAND snapshots"
-alias restic_list="$RESTIC_BASE_COMMAND list"
-alias restic_stats="$RESTIC_BASE_COMMAND stats"
-alias rp_dry_run="$DELETE_UNWANTED_FILES || $RESTICPROFILE_BASE_COMMAND backup --dry-run"
-alias rp_run="$RESTICPROFILE_BASE_COMMAND backup"
-alias rp_schedule="restic_repo_unlock && $DELETE_UNWANTED_FILES || $RESTICPROFILE_BASE_COMMAND schedule"
-alias rp_remove_schedule="restic_repo_unlock && $DELETE_UNWANTED_FILES || $RESTICPROFILE_BASE_COMMAND unschedule"
-alias rp_schedule_status="$RESTICPROFILE_BASE_COMMAND status"
-
+#restic (resticprofile, ~/.config/resticprofile/profiles.conf; profiles system, notes, data-check)
+set RESTICPROFILE_BASE_COMMAND "sudo resticprofile --config /home/prinzpiuz/.config/resticprofile/profiles.conf"
+alias restic_repo_unlock="$RESTICPROFILE_BASE_COMMAND --name system unlock"
+alias restic_repo_ls="$RESTICPROFILE_BASE_COMMAND --name system snapshots"
+alias restic_stats="$RESTICPROFILE_BASE_COMMAND --name system stats"
+alias rp_dry_run="$RESTICPROFILE_BASE_COMMAND --name system backup --dry-run"
+alias rp_run="$RESTICPROFILE_BASE_COMMAND --name system backup"
+alias rp_notes_run="$RESTICPROFILE_BASE_COMMAND --name notes backup"
+alias rp_schedule="$RESTICPROFILE_BASE_COMMAND schedule --all"
+alias rp_remove_schedule="$RESTICPROFILE_BASE_COMMAND unschedule --all"
+alias rp_schedule_status="$RESTICPROFILE_BASE_COMMAND status --all"
 
 #uv
 abbr uvr 'uv tool run' #run command in temporary environment
