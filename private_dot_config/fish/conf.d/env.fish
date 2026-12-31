@@ -26,8 +26,6 @@ fish_add_path $ANDROID_SDK_ROOT/cmdline-tools/latest/bin
 
 #go
 set -x -U GOPATH $HOME/go
-set -x GOROOT  /usr/local/go
-set -x PATH $PATH $GOROOT/bin
 fish_add_path $GOPATH/bin
 
 #ibus
