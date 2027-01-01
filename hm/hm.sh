@@ -9,6 +9,7 @@ exclude_patterns() {
 all
 dev
 desktop
+languages
 cli
 python
 node
@@ -17,6 +18,7 @@ rust-tools
 shell
 fonts
 wm
+audio
 desktop-apps
 security
 backup
@@ -24,8 +26,10 @@ finance
 editors
 vpn
 input-method
+system-tools
 clean
 update
+post-install
 help
 dotfiles
 EOF

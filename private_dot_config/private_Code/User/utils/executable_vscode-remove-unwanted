@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+# Remove unwanted VS Code extensions from every profile — 2026-12-11
+#
+# Removes only the extensions listed in UNWANTED below. Anything else you
+# installed is left alone (unlike `vscode-setup-profiles --prune`, which
+# removes everything that is not in the plan).
+#
+# Usage:
+#   vscode-remove-unwanted            remove them
+#   vscode-remove-unwanted --dry-run  only show what would be removed
+#
+# Run it after `vscode-setup-profiles`, and again if extensions come back
+# after an update or a Settings Sync.
+
+set -u
+
+PROFILES=(Default Python Flutter JS Go)
+
+UNWANTED=(
+  # Installed automatically with Python and Jupyter
+  ms-python.vscode-pylance              # replaced by ty
+  ms-toolsai.jupyter-keymap
+  ms-toolsai.vscode-jupyter-cell-tags
+  ms-toolsai.vscode-jupyter-slideshow
+
+  # AI extensions (replaced by the claude and codex CLIs)
+  github.copilot
+  github.copilot-chat
+  kilocode.kilo-code
+  openai.chatgpt
+  openai.codex-audio
+
+  # Python tools replaced by Ruff and ty
+  ms-python.pylint
+  ms-python.isort
+  ms-python.mypy-type-checker
+
+  # Replaced by built-in features
+  formulahendry.auto-close-tag
+  formulahendry.auto-rename-tag
+  christian-kohler.path-intellisense
+  donjayamanne.githistory
+  mhutchie.git-graph
+  mikestead.dotenv
+  aziznal.dart-import-sorter
+  mrmlnc.vscode-duplicate
+
+  # Replaced by another extension
+  tamasfe.even-better-toml              # Tombi
+  pkief.material-icon-theme             # vscode-icons
+  bibhasdn.django-html
+
+  # Containers (managed in the terminal)
+  ms-azuretools.vscode-docker
+  ms-azuretools.vscode-containers
+  ms-vscode-remote.remote-containers
+
+  # Not needed
+  ms-vscode.makefile-tools
+  eliostruyf.vscode-hugo-themer
+  octref.vetur
+  batisteo.vscode-django
+  mechatroner.rainbow-csv
+  grapecity.gc-excelviewer
+  shd101wyy.markdown-preview-enhanced
+  valentjn.vscode-ltex
+  ms-vsliveshare.vsliveshare
+  wix.vscode-import-cost
+  joaompinto.vscode-graphviz
+  jock.svg
+  adpyke.codesnap
+  sumneko.lua
+  firefox-devtools.vscode-firefox-debug
+  dotjoshjohnson.xml
+  ms-vscode.azure-repos
+  ms-vscode.remote-repositories
+  github.remotehub
+)
+
+DRY_RUN=0
+[[ "${1:-}" == "--dry-run" ]] && DRY_RUN=1
+
+STORAGE="$HOME/.config/Code/User/globalStorage/storage.json"
+
+lower() { tr '[:upper:]' '[:lower:]'; }
+unwanted="$(printf '%s\n' "${UNWANTED[@]}" | lower)"
+
+profile_exists() {
+  [[ "$1" == "Default" ]] && return 0
+  [[ -f "$STORAGE" ]] || return 0
+  grep -q -- "\"name\": *\"$1\"" "$STORAGE"
+}
+
+total=0
+for profile in "${PROFILES[@]}"; do
+  if ! profile_exists "$profile"; then
+    echo "=== $profile: profile not found, skipped ==="
+    continue
+  fi
+
+  flag=()
+  [[ "$profile" != "Default" ]] && flag=(--profile "$profile")
+
+  found=()
+  while IFS= read -r ext; do
+    [[ -z "$ext" ]] && continue
+    grep -qxF -- "$ext" <<<"$unwanted" && found+=("$ext")
+  done < <(code "${flag[@]}" --list-extensions | lower)
+
+  echo "=== $profile: ${#found[@]} unwanted ==="
+  [[ ${#found[@]} -eq 0 ]] && continue
+  printf '  %s\n' "${found[@]}"
+  total=$((total + ${#found[@]}))
+  [[ $DRY_RUN -eq 1 ]] && continue
+
+  # Two passes: an extension that another one depends on can only be
+  # removed after the one that depends on it.
+  for pass in 1 2; do
+    left=()
+    for ext in "${found[@]}"; do
+      code "${flag[@]}" --uninstall-extension "$ext" >/dev/null 2>&1 || left+=("$ext")
+    done
+    found=("${left[@]}")
+    [[ ${#found[@]} -eq 0 ]] && break
+  done
+
+  if [[ ${#found[@]} -gt 0 ]]; then
+    echo "  could not remove: ${found[*]}"
+    echo "  another extension requires it; see why with:"
+    echo "  code ${flag[*]} --uninstall-extension <id>"
+  else
+    echo "  removed"
+  fi
+done
+
+echo
+if [[ $DRY_RUN -eq 1 ]]; then
+  echo "Dry run: $total unwanted extension(s) found. Nothing changed."
+else
+  echo "Done. Restart VS Code to unload removed extensions."
+fi

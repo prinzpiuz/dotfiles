@@ -1,0 +1,359 @@
+
+set $mod Mod1
+set $super Mod4
+
+set $term /home/prinzpiuz/.local/kitty.app/bin/kitty
+# Lock screen: the Debian wallpaper scaled to fill every output, external
+# monitors included (-s fill); black is shown while the image loads.
+set $lock swaylock -f -i /home/prinzpiuz/wallpapers/debian_logo4k.png -s fill -c 000000
+
+# Debian ships snippets here that export WAYLAND_DISPLAY etc. to systemd/dbus;
+# xdg-desktop-portal-wlr (screen sharing) and user services depend on them.
+include /etc/sway/config.d/*
+
+# Window titles; the bar sets its own (monospace) font.
+font pango:Inter 10
+
+# Use Mouse+$mod to drag floating windows to their wanted position
+floating_modifier $mod normal
+
+# start a terminal
+bindsym $mod+Return exec $term
+
+# kill focused window
+bindsym $mod+Shift+q kill
+
+#wallpaper
+output * bg /home/prinzpiuz/wallpapers/solarSystem4k.png fill
+# The E470 panel (1366x768, 14") reports its subpixel layout as unknown, so
+# apps fell back to grayscale font smoothing. RGB subpixel smoothing is
+# sharper on a low-resolution LCD. External monitors keep auto-detection.
+output eDP-1 subpixel rgb
+
+# Displays: kanshi applies per-setup layouts and scales (replaces xrandr scripts
+# and Xft.dpi). Restarting it re-detects outputs after a cable/HDMI switch.
+set $kanshi_restart sh -c 'pkill -x kanshi; exec kanshi'
+exec_always $kanshi_restart
+
+# Look and options: ~/.config/fuzzel/fuzzel.ini
+bindsym $mod+d exec fuzzel
+
+
+# change focus
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Cycle through active workspaces (like :bnext / :bprev)
+bindsym $mod+ctrl+l workspace next
+bindsym $mod+ctrl+h workspace prev
+
+# alternatively, you can use the cursor keys:
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# alternatively, you can use the cursor keys:
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# split in vertical orientation
+bindsym $mod+ctrl+v split v
+
+# enter fullscreen mode for the focused container ($mod+f opens yazi, below)
+bindsym $mod+Shift+f fullscreen toggle
+
+# change container layout (stacked, tabbed, toggle split)
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# toggle tiling / floating
+bindsym $mod+Shift+space floating toggle
+
+# change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+
+
+# Define names for default workspaces for which we configure key bindings later on.
+# We use variables to avoid repeating the names in multiple places.
+set $ws1 ""
+set $ws2 ""
+set $ws3 ""
+set $ws4 ""
+set $ws5 ""
+set $ws6 "Files"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# switch to workspace
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+
+# move focused container to workspace
+bindsym $mod+Ctrl+1 move container to workspace $ws1
+bindsym $mod+Ctrl+2 move container to workspace $ws2
+bindsym $mod+Ctrl+3 move container to workspace $ws3
+bindsym $mod+Ctrl+4 move container to workspace $ws4
+bindsym $mod+Ctrl+5 move container to workspace $ws5
+bindsym $mod+Ctrl+6 move container to workspace $ws6
+bindsym $mod+Ctrl+7 move container to workspace $ws7
+bindsym $mod+Ctrl+8 move container to workspace $ws8
+
+# reload the configuration file (sway has no in-place restart; reload covers it).
+# reload.sh checks the config first and shows a notification either way.
+bindsym $mod+Shift+c exec ~/.config/sway/reload.sh
+bindsym $mod+Shift+r exec ~/.config/sway/reload.sh
+bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+
+# resize window (you can also use the mouse for that)
+mode "resize" {
+        bindsym j resize shrink width 10 px or 10 ppt
+        bindsym k resize grow height 10 px or 10 ppt
+        bindsym l resize shrink height 10 px or 10 ppt
+        bindsym semicolon resize grow width 10 px or 10 ppt
+
+        # same bindings, but for the arrow keys
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        # back to normal: Enter or Escape or $mod+r
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+bar {
+        font pango:DejaVu Sans Mono, Font Awesome 6 Free Solid, Font Awesome 6 Brands 8
+        status_command /home/prinzpiuz/.cargo/bin/i3status-rs /home/prinzpiuz/.config/i3status-rust/config.toml
+        colors {
+                separator #666666
+                background #000000
+                statusline #dddddd
+                focused_workspace #0088CC #0088CC #ffffff
+                active_workspace #333333 #333333 #ffffff
+                inactive_workspace #333333 #333333 #888888
+                urgent_workspace #2f343a #900000 #ffffff
+               }
+        mode hide
+        hidden_state hide
+        modifier Mod1
+}
+
+#to hide titlebar
+default_border pixel 0
+default_floating_border pixel 0
+
+
+# Manual lock
+bindsym $mod+9 exec $lock
+# Screensaver now: FlipClock, then the lock screen on the first input
+bindsym $mod+Shift+9 exec ~/.config/sway/screensaver.sh
+
+# Idle: after 15 min FlipClock full screen; the first key press or mouse
+# movement closes it and shows the lock screen (a locked session shows only
+# the lock screen, so the clock cannot run on top of swaylock). After 30 min
+# the screens turn off and the session locks for real; input turns them on.
+# FlipClock is the hm build without its idle inhibitor (hm desktop/wm.mk);
+# SDL_VIDEO_ALLOW_SCREENSAVER=1 stops SDL adding one. With an inhibitor,
+# swayidle would run `resume` as soon as the clock starts.
+# FlipClock runs in the background (&): -w makes swayidle wait for each
+# command to finish, and while it waits it ignores input, so resume (close
+# the clock and lock) would only run after Esc closed the clock.
+# No idle suspend: restic backups run in the background.
+# before-sleep only applies to a manual suspend.
+exec swayidle -w \
+        timeout 900 'SDL_VIDEODRIVER=wayland SDL_VIDEO_ALLOW_SCREENSAVER=1 flipclock &' resume 'pkill -x flipclock; $lock' \
+        timeout 1800 'swaymsg "output * power off"; $lock' resume 'swaymsg "output * power on"' \
+        before-sleep '$lock'
+
+set $mode_system System (l) lock, (e) logout, (s) suspend, (h) hibernate, (r) reboot, (Shift+s) shutdown
+mode "$mode_system" {
+    bindsym l exec $lock, mode "default"
+    bindsym e exec swaymsg exit, mode "default"
+    bindsym s exec systemctl suspend, mode "default"
+    bindsym h exec systemctl hibernate, mode "default"
+    bindsym r exec systemctl reboot, mode "default"
+    bindsym Shift+s exec systemctl poweroff -i, mode "default"
+
+    # back to normal: Enter or Escape
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+bindsym $mod+0 mode "$mode_system"
+
+#To set and hide window border
+bindsym $mod+u border none
+
+#to jump back and forth between windows
+bindsym $mod+Tab workspace back_and_forth
+
+# Assign applications to workspaces. Native Wayland windows match on app_id,
+# XWayland windows on class; both are listed so either way works.
+# Find the real values with: swaymsg -t get_tree | grep -E '"(app_id|class)"'
+assign [app_id="firefox-esr"] $ws3
+assign [class="Firefox-esr"] $ws3
+assign [app_id="google-chrome"] $ws3
+assign [class="Google-chrome"] $ws3
+assign [app_id="kitty"] $ws2
+assign [app_id="code"] $ws1
+assign [class="Code"] $ws1
+assign [app_id="nvim-ide"] $ws1
+assign [class="teams"] $ws4
+assign [class="Slack"] $ws4
+
+
+# Screenshots: select a region with slurp, capture it with grim
+bindsym $mod+Shift+p exec sh -c 'mkdir -p /tmp/ScreenShots && grim -g "$(slurp)" "/tmp/ScreenShots/$(date "+%A_%T" | tr -s ":" "_").png"'
+
+
+# File and other dialogs float in the centre at 900x600 instead of tiling.
+# The portal file chooser (Chrome, Firefox, Electron and Flatpak apps) opens
+# without a parent window, so sway tiles it unless told otherwise.
+# window_type and window_role match X11 apps under XWayland only.
+for_window [app_id="xdg-desktop-portal-gtk"] floating enable, resize set 900 600, move position center
+for_window [title="^(Save As|Save Image|Save File|Open File|Open Files|Select File)"] floating enable, resize set 900 600, move position center
+for_window [window_type="dialog"] floating enable
+for_window [window_role="dialog"] floating enable
+
+
+# IPython calculator in the scratchpad: Alt+p shows it over the current
+# window, Alt+p again hides it. scratchpad.sh starts it on first use (not at
+# login) and again after it was closed.
+# Size in percent of the output, so it fits the laptop and the monitor.
+bindsym $mod+p exec ~/.config/sway/scratchpad.sh scratchpad-ipython IPython ipython
+for_window [app_id="scratchpad-ipython"] floating enable, resize set width 55 ppt height 45 ppt, move position center, border pixel 2, move scratchpad, scratchpad show
+
+# yazi file manager in the scratchpad, the same way: Alt+f shows or hides it,
+# q in yazi closes it. Larger than the calculator, for the three columns.
+bindsym $mod+f exec ~/.config/sway/scratchpad.sh scratchpad-yazi Files yazi
+for_window [app_id="scratchpad-yazi"] floating enable, resize set width 75 ppt height 70 ppt, move position center, border pixel 2, move scratchpad, scratchpad show
+
+#to making android emulator floating
+for_window [title="^Android Emulator -"] floating enable
+
+
+
+# move floating windows with keys
+bindsym $mod+m mode "move", focus floating
+mode "move" {
+    bindsym $mod+Tab focus right
+
+    bindsym Left  move left
+    bindsym Down  move down
+    bindsym Up    move up
+    bindsym Right move right
+
+    bindsym h     move left
+    bindsym j     move down
+    bindsym k     move up
+    bindsym l     move right
+
+    # back to normal: Enter or Escape
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+
+# Clipboard history: cliphist saves every clipboard change, text and images
+# (history in ~/.cache/cliphist, 750 entries). Picker: clipboard.sh.
+exec wl-paste --watch cliphist store
+
+# Native Wayland GTK apps take theme settings from GSettings, not from
+# ~/.config/gtk-3.0/settings.ini (XWayland apps still read that file).
+# color-scheme makes GTK4/libadwaita apps (e.g. soteria) dark as well.
+exec_always gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+exec_always gsettings set org.gnome.desktop.interface icon-theme 'Papirus'
+exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+exec_always gsettings set org.gnome.desktop.interface font-name 'Inter 10'
+exec_always gsettings set org.gnome.desktop.interface font-antialiasing 'rgba'
+# File dialogs (GTK3 portal chooser and GTK4): folders before files
+exec_always gsettings set org.gtk.Settings.FileChooser sort-directories-first true
+exec_always gsettings set org.gtk.gtk4.Settings.FileChooser sort-directories-first true
+
+# polkit agent: shows the password prompt when an app asks for root (e.g. gparted)
+# soteria needs WAYLAND_DISPLAY etc. in the D-Bus activation environment;
+# /etc/sway/config.d/50-systemd-user.conf (included above) exports them.
+exec /home/prinzpiuz/.cargo/bin/soteria
+
+# Notifications (dunst). On $super, which has no other bindings here.
+# Not $super+p: ThinkPads send Super+P from the display-switch key.
+bindsym $super+n exec dunstctl close
+bindsym $super+Shift+n exec dunstctl close-all
+bindsym $super+grave exec dunstctl history-pop
+bindsym $super+period exec dunstctl context
+bindsym $super+m exec dunstctl set-paused toggle
+
+# Clipboard history (cliphist + fuzzel)
+# Plain Insert opens the history; apps no longer receive Insert itself
+# (insert/overwrite toggle). Shift+Insert (paste) is a different key and
+# still reaches apps.
+bindsym Insert exec ~/.config/sway/clipboard.sh
+bindsym $super+Shift+v exec ~/.config/sway/clipboard.sh delete
+
+#audio output selector
+bindsym $mod+a exec /home/prinzpiuz/bin/audio-output-menu.sh
+
+#audio input selector
+bindsym $mod+z exec /home/prinzpiuz/bin/audio-input-menu.sh
+
+# Built-in keyboard off while the lid is closed (the lid can press keys), back
+# on when it opens. --reload applies the current lid state on start/reload;
+# --locked keeps it working under swaylock.
+# TODO: confirm the identifier on the new machine with
+#   swaymsg -t get_inputs   (the built-in one is usually "AT Translated Set 2 keyboard")
+set $laptop_kbd "1:1:AT_Translated_Set_2_keyboard"
+bindswitch --reload --locked lid:on input $laptop_kbd events disabled
+bindswitch --reload --locked lid:off input $laptop_kbd events enabled
+
+# Touchpad. type:touchpad matches any laptop's touchpad, so no device name.
+# Tap: 1 finger = left click, 2 = right, 3 = middle (lrm). Two quick taps
+# are a double click (selects a word). Tap, then touch again and move =
+# drag (selects text, moves windows). dwt ignores the pad while typing.
+input type:touchpad {
+    tap enabled
+    tap_button_map lrm
+    drag enabled
+    dwt enabled
+}
+
+# Laptop brightness keys
+bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# Arrange displays by hand (GUI); kanshi handles known setups automatically
+bindsym $mod+o exec wdisplays
+
+# Re-detect displays after HDMI switching
+bindsym $mod+Shift+d exec $kanshi_restart
+
+# Color shemes for windows
+set $bgcolor    #000000
+set $in-bgcolor #363636
+set $text       #ffffff
+set $u-bgcolor  #ff0000
+set $indicator  #a8a3c1
+set $in-text    #969696
+#                       border          background      text            indicator (a line which shows where the next window will be placed)
+client.focused          $bgcolor        $bgcolor        $text           $indicator
+client.unfocused        $in-bgcolor     $in-bgcolor     $in-text        $in-bgcolor
+client.focused_inactive $in-bgcolor     $in-bgcolor     $in-text        $in-bgcolor
+client.urgent           $u-bgcolor      $u-bgcolor      $text           $u-bgcolor

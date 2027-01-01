@@ -1,13 +1,15 @@
 
-APT += firefox-esr kdenlive kdeconnect
-APT += fam qt5-qmltooling-plugins phonon4qt5-backend-gstreamer voikko-fi hspell
+APT += swayimg vlc
 APT += ibus python3-levenshtein
 APT += bluez
-APT += clamav
+# Terminal Bluetooth manager (pair, trust, connect); built against D-Bus
+APT += pkg-config
+CARGO += bluetui
+bluetui: libdbus-1-dev pkg-config
+# WireGuard VPNs run through NetworkManager; wg shows tunnel state
+APT += wireguard-tools
 
 # Package name overrides
-PKG_firefox := firefox-esr
-PKG_kdeconnect := kdeconnect
 
-# Spotify, Obsidian, Mullvad — installed via .deb or custom scripts
+# Firefox, Google Chrome, Obsidian — installed via .deb or custom scripts
 # See custom targets in Makefile

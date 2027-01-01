@@ -10,16 +10,20 @@ Inspired by [Home Maker](https://thottingal.in/blog/2026/03/29/home-maker/).
 hm/
 ├── Makefile          # Main file — generators, custom installs, groups
 ├── hm.sh             # Interactive fuzzy installer (uses fzf)
+├── post-install.sh   # One-time system settings after a fresh install (make post-install)
+├── restic-druv-ssh.sh # Root SSH key for the backups to druv (make restic-druv-ssh)
+├── restic-druv-init.sh # restic repository on druv (make restic-druv-init)
 ├── dev/
-│   ├── cli.mk        # CLI tools (ripgrep, fzf, bat, eza, etc.)
+│   ├── cli.mk        # CLI tools (ripgrep, fzf, eza, etc.)
 │   ├── python.mk     # Python tools (ruff via uv)
 │   ├── node.mk       # Node tools (prettier, typescript)
 │   ├── go.mk         # Go tools (goimports)
 │   ├── rust.mk       # Rust-specific tools
 │   └── languages.mk  # Language runtimes (python3, nodejs, gcc)
 └── desktop/
-    ├── apps.mk       # Desktop apps (firefox, kdenlive, kdeconnect)
-    ├── wm.mk         # Window manager stack (i3, rofi, dunst, picom)
+    ├── apps.mk       # Desktop apps (swayimg, vlc; Firefox and Chrome are custom targets)
+    ├── wm.mk         # Window manager stack (sway, kanshi, fuzzel, dunst, cliphist)
+    ├── audio.mk      # PipeWire audio stack
     └── fonts.mk      # Fonts (JetBrains Mono, FiraCode, Nerd Fonts)
 ```
 

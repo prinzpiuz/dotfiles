@@ -1,0 +1,34 @@
+#!/bin/sh
+# greetd's greeter command, installed by hm (make greetd-setup) as
+# /usr/local/bin/greetd-greeter.
+#
+# Runs the nwg-hello graphical login under a minimal sway session. If sway
+# fails to start or nwg-hello exits with an error, falls back to the tuigreet
+# text login, so a broken graphical greeter never leaves the machine without
+# a login screen.
+#
+# sway exits with status 0 after `swaymsg exit` whether nwg-hello succeeded or
+# not, so a failed nwg-hello is reported through a marker file instead.
+# XDG_RUNTIME_DIR is the greeter user's own /run/user/<uid>, created by
+# pam_systemd for the greeter session.
+
+start_tuigreet() {
+    echo "greetd-greeter: $1, starting tuigreet" >&2
+    exec tuigreet --time --remember --cmd sway
+}
+
+# sway cannot run without a runtime directory either.
+[ -n "$XDG_RUNTIME_DIR" ] || start_tuigreet "XDG_RUNTIME_DIR is not set"
+marker="$XDG_RUNTIME_DIR/nwg-hello-failed"
+
+if [ "$1" = "--run-nwg-hello" ]; then
+    # Called from /etc/greetd/nwg-hello-sway.conf inside the greeter's sway.
+    nwg-hello || touch "$marker"
+    exec swaymsg exit
+fi
+
+rm -f "$marker"
+if sway --config /etc/greetd/nwg-hello-sway.conf && [ ! -e "$marker" ]; then
+    exit 0
+fi
+start_tuigreet "nwg-hello under sway failed"

@@ -1,1 +1,28 @@
 .config/fish/secrets.fish
+
+# Fish plugin files are installed by fisher (hm: make fish-plugins), which
+# records them in fish_variables. If chezmoi also wrote them, fisher would find
+# files it did not install and refuse with "conflicting files". Only the plugin
+# list (fish_plugins) is managed.
+# fisher
+.config/fish/functions/fisher.fish
+.config/fish/completions/fisher.fish
+# tide
+.config/fish/functions/tide
+.config/fish/functions/tide.fish
+.config/fish/functions/_tide_*.fish
+.config/fish/functions/fish_prompt.fish
+.config/fish/functions/fish_mode_prompt.fish
+.config/fish/completions/tide.fish
+.config/fish/conf.d/_tide_init.fish
+# fzf.fish
+.config/fish/functions/_fzf_*.fish
+.config/fish/functions/fzf_configure_bindings.fish
+.config/fish/completions/fzf_configure_bindings.fish
+.config/fish/conf.d/fzf.fish
+# sponge
+.config/fish/functions/_sponge_*.fish
+.config/fish/functions/sponge_filter_*.fish
+.config/fish/conf.d/sponge.fish
+# done
+.config/fish/conf.d/done.fish
